@@ -42,14 +42,14 @@ first task: reserve a seat at an event.
 
 | Role | Member | Works in a pair with |
 | --- | --- | --- |
-| Releases and repository | TODO: name | TODO: name |
-| Content model and data | TODO: name | TODO: name |
-| The informational task | TODO: name | TODO: name |
-| The transactional task | TODO: name | TODO: name |
-| Design and accessibility | TODO: name | TODO: name |
-| Research and testing | TODO: name | TODO: name |
+| Releases and repository | adriiano21 |  |
+| Content model and data | jaza360 | |
+| The informational task | alejandroarredondoUGENT | |
+| The transactional task | meryfc232 | |
+| Design and accessibility | pablodiazcoppens-dot | |
+| Research and testing | adriiano21 | |
 
-- **How we share the roles:** TODO: "As the course's default for our team size", or how you do it differently, and why
+- **How we share the roles:** As the course's default for our team size
 
 ## How we communicate
 
@@ -64,10 +64,10 @@ chat.
 
 </td></tr></table>
 
-- **Where we talk:** TODO: a chat, a call, in person
-- **How quickly we answer a teammate:** TODO:
-- **When and how long we meet:** TODO:
-- **Where we write down what we agreed:** TODO:
+- **Where we talk:** TThe five of us use one WhatsApp group to share updates, ask questions and flag problems with the website.
+- **How quickly we answer a teammate:** We reply within one working day. If someone is stuck and needs help to keep coding, we try to reply sooner.
+- **When and how long we meet:** We meet every Monday after class for 30 minutes to show what’s working on the website and agree on the next tasks.
+- **Where we write down what we agreed:** We take turns posting a short summary in the WhatsApp group after each meeting, listing each task, who will do it and when it’s due.
 
 ## How we decide
 
@@ -81,10 +81,10 @@ team. If we cannot agree in one meeting, the role holder decides and writes a de
 
 </td></tr></table>
 
-- **What a role holder decides alone:** TODO:
-- **What needs the pair:** TODO:
-- **What needs the whole team:** TODO:
-- **How we settle a disagreement, and when we write a decision record:** TODO:
+- **What a role holder decides alone:** Each of us decides how to code and test our own part of the website, as long as the change only affects that part.
+- **What needs the pair:** When two people work on different parts of the same feature, they agree on how those parts fit together, for example which fields a form sends to the server.
+- **What needs the whole team:** All five of us discuss changes to the project scope, the main navigation or the steps users follow to complete a task.
+- **How we settle a disagreement, and when we write a decision record:** If we still disagree after one meeting, we vote between the two preferred options. The option with at least three votes wins, and we post the decision and the reason in our WhatsApp group.
 
 ## When a pull request is done
 
@@ -109,7 +109,6 @@ The author of a pull request merges it when all of this is true:
 
 We ask a teammate for a review when the author is not sure of a change.
 
-TODO: keep this list or change it, add your own rules, then delete this line.
 
 ## The AI note
 
@@ -129,7 +128,7 @@ Every pull request has the section *AI note: what I asked AI, and what I checked
 heading. The note is one or two lines and has two parts: *What I asked AI* and *What I checked*. When
 no AI tool was used, the note says "No AI used".
 
-- **How we check what an AI tool wrote before we use it:** TODO:
+- **How we check what an AI tool wrote before we use it:** We read the AI’s suggestion and make sure we understand it. If we use it in our code, we test the change in the preview and write down what we tried and what actually happened.
 
 ## When someone stops contributing
 
@@ -145,9 +144,9 @@ and update this agreement.
 
 </td></tr></table>
 
-- **What counts as stopping for us:** TODO: for example no answer for a number of days, or a task left open after its date
-- **What the pair does first:** TODO:
-- **What the whole team does next:** TODO: with a new task and a date
+- **What counts as stopping for us:** We follow up if someone hasn’t replied for three working days or misses an agreed deadline without giving the team an update.
+- **What the pair does first:** Their partner sends them a private WhatsApp message to check how they’re doing and ask if they need help with the task.
+- **What the whole team does next:** If the task is still open at our Monday meeting, we split it into smaller tasks and agree on who will do each one and by when.
 - **How we record what happened:** We change this agreement when we share the roles or the work again.
 
 ## Agreed by
@@ -164,7 +163,8 @@ member. Update the agreement when a member leaves or joins, or when the roles ch
 
 | Member | Date |
 | --- | --- |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
+| adriiano21 | 3/12/2026 |
+| jaza360 | 3/12/2026 |
+| alejandroarredondoUGENT | 3/12/2026 |
+| meryfc232 | 3/12/2026 |
+| pablodiazcoppens-dot | 3/12/2026 |
