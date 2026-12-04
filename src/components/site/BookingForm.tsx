@@ -161,7 +161,7 @@ export function BookingForm(props: BookingFormProps) {
           <Label htmlFor="note">
             Note <span className="font-normal text-ink-soft">(optional)</span>
           </Label>
-          <p id="note-hint" className="text-ink-soft">For example, what is wrong with your bicycle. At most 500 characters.</p>
+          <p id="note-hint" className="text-ink-soft">For example, tell us if your team needs help finding the pitch. At most 500 characters.</p>
           <Textarea
             id="note"
             name="note"
