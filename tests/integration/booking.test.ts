@@ -17,8 +17,8 @@ import { SITE_NAME } from '../../src/content/campus-cycle'
 import { createBooking } from '../../src/tasks/book-slot/createBooking'
 import { allowRequest } from '../../src/tasks/book-slot/guards'
 import { bookingRef } from '../../src/tasks/book-slot/receipt'
-import ClinicPage, { generateMetadata as clinicMetadata } from '../../src/app/(site)/clinics/[slug]/page'
-import BookedPage from '../../src/app/(site)/clinics/[slug]/booked/page'
+import ClinicPage, { generateMetadata as clinicMetadata } from '../../src/app/(site)/pitches/[slug]/page'
+import BookedPage from '../../src/app/(site)/pitches/[slug]/booked/page'
 
 // These tests delete every booking, slot and clinic: never on a real database.
 refuseUnlessThrowAwayTestDatabase()

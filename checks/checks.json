@@ -74,10 +74,10 @@
       "path": "/"
     },
     {
-      "path": "/clinics"
+      "path": "/pitches"
     },
     {
-      "path": "/clinics/{test-clinic}",
+      "path": "/pitches/{test-clinic}",
       "groups": [
         {
           "criterion": 3,
