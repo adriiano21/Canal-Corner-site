@@ -264,6 +264,10 @@ export interface Clinic {
    * If your course gave you a personal code for warm-up 4, put it in this summary.
    */
   summary: string;
+  /**
+   * Choose the football format for this pitch.
+   */
+  pitchFormat?: ('5-a-side' | '7-a-side' | '11-a-side') | null;
   timeSlots?: {
     docs?: (number | TimeSlot)[];
     hasNextPage?: boolean;
@@ -531,6 +535,7 @@ export interface ClinicsSelect<T extends boolean = true> {
   startTime?: T;
   endTime?: T;
   summary?: T;
+  pitchFormat?: T;
   timeSlots?: T;
   updatedAt?: T;
   createdAt?: T;

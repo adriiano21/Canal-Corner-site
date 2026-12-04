@@ -107,6 +107,12 @@ export default async function ClinicPage({ params }: Props) {
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">
             <dt className="text-ink-soft">When</dt>
             <dd className="font-semibold">{formatWhen(clinic)}</dd>
+            {clinic.pitchFormat && (
+              <>
+                <dt className="text-ink-soft">Pitch format</dt>
+                <dd className="font-semibold">{clinic.pitchFormat}</dd>
+              </>
+            )}            
             {facts.place && (
               <>
                 <dt className="text-ink-soft">Place</dt>
