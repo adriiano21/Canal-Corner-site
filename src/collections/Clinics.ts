@@ -46,7 +46,13 @@ export const Clinics: CollectionConfig = {
       },
     },
     // Add new clinic fields here, above the time slots list, so they also show above it in /admin.
-
+    {
+      name: 'pitchFormat',
+      label: 'Pitch format',
+      type: 'select',
+      options: ['5-a-side', '7-a-side', '11-a-side'],
+      admin: { description: 'Choose the football format for this pitch.' },
+    },
     // The reverse side (a join) of the one-to-many: one clinic has many time slots. The link is stored
     // once, in each time slot's "clinic" field.
     {
