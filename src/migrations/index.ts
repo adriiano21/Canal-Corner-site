@@ -6,6 +6,7 @@ import * as migration_20261004_205526_booking_request_id from './20261004_205526
 import * as migration_20261004_222941_members_area from './20261004_222941_members_area';
 import * as migration_20261203_095011_remove_example from './20261203_095011_remove_example';
 import * as migration_20261204_165252_pitch_format from './20261204_165252_pitch_format';
+import * as migration_20261204_172049_facilities from './20261204_172049_facilities';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261204_165252_pitch_format.up,
     down: migration_20261204_165252_pitch_format.down,
-    name: '20261204_165252_pitch_format'
+    name: '20261204_165252_pitch_format',
+  },
+  {
+    up: migration_20261204_172049_facilities.up,
+    down: migration_20261204_172049_facilities.down,
+    name: '20261204_172049_facilities'
   },
 ];
