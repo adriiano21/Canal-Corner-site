@@ -17,8 +17,8 @@ export const dynamic = 'force-dynamic'
 const CLINIC_IMAGE = 'clinic-tools'
 
 export const metadata: Metadata = {
-  title: 'Repair clinic',
-  description: 'Book a time slot at the Canal Corner repair clinic and bring your bicycle for a check or a repair.',
+  title: 'Football pitches',
+  description: 'Browse fictional football pitches in Ghent and book a one-hour slot for your team.',
 }
 
 export default async function ClinicsPage() {
@@ -30,14 +30,14 @@ export default async function ClinicsPage() {
   return (
     <div className="pb-6">
       <PageTitle
-        title="Repair clinic"
-        intro="Bring your bicycle to the clinic for a check or a repair. Book a time slot first, so we are ready for you."
+        title="Football pitches"
+        intro="Choose a 5-a-side, 7-a-side or 11-a-side pitch in Ghent and book a one-hour slot for your team."
         image={imageFrom(picture)}
       />
       {clinics.length === 0 ? (
-        <Notice tone="warning" label="Not open yet" className="max-w-3xl">
-          <p className="font-heading text-xl font-extrabold">The repair clinic opens soon</p>
-          <p>When it opens, you can book a time slot on this page and bring your bicycle for a check or a repair.</p>
+        <Notice tone="warning" label="Coming soon" className="max-w-3xl">
+          <p className="font-heading text-xl font-extrabold">Pitch bookings open soon</p>
+          <p>Available pitches will appear here. Once bookings open, choose a pitch to see its time slots.</p>
         </Notice>
       ) : (
         <ul className="grid max-w-3xl gap-block">
@@ -46,7 +46,7 @@ export default async function ClinicsPage() {
               <FramedCard title={clinic.name} href={`/clinics/${clinic.slug}`} accent="coral" headingLevel="h2">
                 <p className="font-semibold">{formatWhen(clinic)}</p>
                 <p>{clinic.summary}</p>
-                <ButtonLink href={`/clinics/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>
+                <ButtonLink href={`/clinics/${clinic.slug}`} className="w-fit">View available slots</ButtonLink>
               </FramedCard>
             </li>
           ))}
