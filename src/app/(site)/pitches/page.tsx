@@ -43,10 +43,10 @@ export default async function ClinicsPage() {
         <ul className="grid max-w-3xl gap-block">
           {clinics.map((clinic) => (
             <li key={clinic.id} className="grid">
-              <FramedCard title={clinic.name} href={`/clinics/${clinic.slug}`} accent="coral" headingLevel="h2">
+              <FramedCard title={clinic.name} href={`/pitches/${clinic.slug}`} accent="coral" headingLevel="h2">
                 <p className="font-semibold">{formatWhen(clinic)}</p>
                 <p>{clinic.summary}</p>
-                <ButtonLink href={`/clinics/${clinic.slug}`} className="w-fit">View available slots</ButtonLink>
+                <ButtonLink href={`/pitches/${clinic.slug}`} className="w-fit">View available slots</ButtonLink>
               </FramedCard>
             </li>
           ))}
