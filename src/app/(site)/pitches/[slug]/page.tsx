@@ -7,6 +7,7 @@
 import { randomUUID } from 'node:crypto'
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import { cache } from 'react'
@@ -29,7 +30,7 @@ type Props = { params: Promise<{ slug: string }> }
 // cache(): the page and its browser-tab title ask for the same record once per visit.
 const findClinic = cache(async (slug: string) => {
   const payload = await getPayload({ config })
-  const found = await payload.find({ collection: 'clinics', where: { slug: { equals: slug } }, depth: 0, limit: 1, joins: false })
+  const found = await payload.find({ collection: 'clinics', where: { slug: { equals: slug } }, depth: 1, limit: 1, joins: false })
   return found.docs[0]
 })
 
@@ -129,6 +130,22 @@ export default async function ClinicPage({ params }: Props) {
           </section>
 
           <section aria-labelledby="book" className="framed grid gap-5 p-5 offset-coral sm:p-8">
+          {(clinic.facilities ?? []).length > 0 && (
+            <section aria-labelledby="facilities" className="grid gap-3">
+              <h2 id="facilities" className="text-2xl">Facilities</h2>
+              <ul className="grid gap-1">
+                {(clinic.facilities ?? []).map((facility) =>
+                  typeof facility === 'object' ? (
+                    <li key={facility.id}>
+                      <Link href={`/facilities/${facility.slug}`}>
+                        {facility.name}
+                      </Link>
+                    </li>
+                  ) : null,
+                )}
+              </ul>
+            </section>
+          )}
             <h2 id="book" className="text-2xl">Book a time slot</h2>
             {slots.length === 0 ? (
               <Notice tone="warning" label="No times yet">

@@ -48,6 +48,13 @@ export const Clinics: CollectionConfig = {
     },
     // Add new clinic fields here, above the time slots list, so they also show above it in /admin.
     {
+      name: 'facilities',
+      label: 'Facilities',
+      type: 'relationship',
+      relationTo: 'facilities',
+      hasMany: true,
+    },   
+    {
       name: 'pitchFormat',
       label: 'Pitch format',
       type: 'select',
