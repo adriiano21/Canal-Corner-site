@@ -89,6 +89,9 @@ export interface Config {
     timeSlots: {
       bookings: 'bookings';
     };
+    facilities: {
+      pitches: 'clinics';
+    };
   };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
@@ -266,12 +269,33 @@ export interface Clinic {
    * If your course gave you a personal code for warm-up 4, put it in this summary.
    */
   summary: string;
+  facilities?: (number | Facility)[] | null;
   /**
    * Choose the football format for this pitch.
    */
   pitchFormat?: ('5-a-side' | '7-a-side' | '11-a-side') | null;
   timeSlots?: {
     docs?: (number | TimeSlot)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "facilities".
+ */
+export interface Facility {
+  id: number;
+  name: string;
+  /**
+   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   */
+  slug: string;
+  description?: string | null;
+  pitches?: {
+    docs?: (number | Clinic)[];
     hasNextPage?: boolean;
     totalDocs?: number;
   };
@@ -351,21 +375,6 @@ export interface Member {
     | null;
   password?: string | null;
   collection: 'members';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "facilities".
- */
-export interface Facility {
-  id: number;
-  name: string;
-  /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
-   */
-  slug: string;
-  description?: string | null;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -556,6 +565,7 @@ export interface ClinicsSelect<T extends boolean = true> {
   startTime?: T;
   endTime?: T;
   summary?: T;
+  facilities?: T;
   pitchFormat?: T;
   timeSlots?: T;
   updatedAt?: T;
@@ -596,6 +606,7 @@ export interface FacilitiesSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   description?: T;
+  pitches?: T;
   updatedAt?: T;
   createdAt?: T;
 }
