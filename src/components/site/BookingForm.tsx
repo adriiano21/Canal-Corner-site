@@ -45,7 +45,7 @@ type BookingFormProps = {
 
 const EMPTY: BookingValues = { timeSlot: '', name: '', email: '', note: '' }
 
-// What the user sent last time, for every part inside the form. The fields below get it directly; a
+// What the user sent last time, for every part inside the form. It reads it directly; a
 // part in its own function (a group of checkboxes, for example) reads it with useSentValues(), so it
 // can show what the user had chosen when the form comes back.
 export const SentValues = createContext<BookingValues>(EMPTY)
@@ -138,6 +138,26 @@ export function BookingForm(props: BookingFormProps) {
         </div>
 
         <div className="grid gap-2">
+          <Label htmlFor="groupSize">
+            Number of players <span className="font-normal text-ink-soft">(optional)</span>
+          </Label>
+          <Input
+            id="groupSize"
+            name="groupSize"
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={40}
+            defaultValue={values.groupSize}
+            className="scroll-mt-16"
+            {...problem('groupSize')}
+          />
+          {errors.groupSize && (
+            <FieldError id="groupSize-error">{errors.groupSize}</FieldError>
+          )}
+        </div>
+
+        <div className="grid gap-2">
           <Label htmlFor="note">
             Note <span className="font-normal text-ink-soft">(optional)</span>
           </Label>
@@ -153,11 +173,11 @@ export function BookingForm(props: BookingFormProps) {
           {errors.note && <FieldError id="note-error">{errors.note}</FieldError>}
         </div>
 
-        {/* The trap field: name="extra" is TRAP_FIELD in src/tasks/book-slot/guards.ts (keep the two the
-            same). People never see it, a screen reader skips it (aria-hidden) and Tab never reaches it
-            (tabIndex -1); a program that fills in every field fills this one, and its booking is not
-            saved. It sits off the screen rather than display:none, because some programs skip fields
-            that are switched off that way. After a failed send it is empty again. */}
+        {/* The trap field: name="extra" is TRAP_FIELD in src/tasks/book-slot/guards.ts (keep the two
+            same). People never see it, because a screen reader skips it, and Tab never reaches it
+            (tabIndex=-1); a program that fills in every field fills this one, and its booking is not
+            saved. It sits off the screen rather than display:none, so the same form works without
+            JavaScript. */}
         <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
           <label htmlFor="extra">Leave this field empty</label>
           <input id="extra" name="extra" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
