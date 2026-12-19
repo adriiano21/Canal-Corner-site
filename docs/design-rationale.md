@@ -1,153 +1,84 @@
-For teams; a learner working alone can delete this file.
-
 # Design rationale
+Written by: alejandroarredondoUGENT
 
-Why your site looks and behaves the way it does. It is read by whoever changes the design later, so
-they know what each choice protects.
-
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-Write under the title who wrote this document, by first name or GitHub username.
+Why Canal Corner looks and behaves the way it does. It is read by whoever changes the design later,
+so they know what each choice protects.
 
 ## Sketches
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Show your first sketches of the main pages, at phone width and at laptop width, and
-say in a few lines what you changed between them. Photos of paper sketches are fine.
-
-Upload each picture to the `docs/` folder on GitHub (**Add file**, then **Upload files**), and show
-it with a line such as `![Home page sketched at phone width](sketch-home-phone.jpg)`. Give the file
-a name without spaces, and write that name with the same capitals. Keep faces and names out of the
-photos.
-
-**Example:** In the first sketch the reservation form was on a page of its own. In the second it is
-on the event's page, under the seats left, so that the user sees both at once.
-
-</td></tr></table>
-
-- **Our sketches:** TODO: the lines that show your pictures, or links to them
-- **What we changed between them:** TODO:
+- **Our sketches:** ![Pitch page wireframe at phone width](sketch-pitch-phone.svg) ![Pitch page wireframe at laptop width](sketch-pitch-laptop.svg)
+- **What we changed between them:** On a phone (390 px), the pitch summary, the `At a glance` card, the `Facilities` links and the booking form stack in a single column so every control can be tapped without horizontal scrolling. On a laptop (1100 px), `At a glance` moves beside the summary and booking card so the organiser can verify the day, pitch format and location while filling in the form.
 
 ## Palette and type
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Define each colour once, as a custom property (a CSS variable) in
-`src/app/(site)/globals.css`, and write one row per colour. Then write one row per pair of text
-colour and background colour, with the contrast ratio you measured. Normal text needs at least 4.5:1,
-and large text at least 3:1. Add rows as you need them.
-
-**Example:** Text `#1d3557` on the page background `#f8f5ee`: 11.35:1, measured with WebAIM's
-Contrast Checker. We chose a warm background because the library's own posters use one.
-
-</td></tr></table>
+Every colour is defined once as a CSS custom property in `src/app/(site)/globals.css`. Running text
+stays navy (`--color-ink`) or soft navy (`--color-ink-soft`) on white or soft wash backgrounds;
+bright accents are reserved for framed offsets, focus cues and state marks.
 
 | Colour (its name and value) | What it is used for |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| `--color-ink` (`#001c54`) | Primary headings, body text, frames and primary button backgrounds |
+| `--color-ink-soft` (`#46597a`) | Secondary metadata, labels and helper text |
+| `--color-canvas` (`#ffffff`) | Page background and framed card surface |
+| `--color-line` (`#cdd5e4`) | Hairline dividers and light borders |
+| `--color-link` / `--color-focus` (`#0d51d7`) | Underlined links and keyboard focus outline (`3px`, offset `3px`) |
+| `--color-blue-tint` (`#eaf0fd`) | Info notices (for example the test-data reminder above **Book this slot**) |
+| `--color-mint` (`#33dfc8`) | Signature brand accent (`--color-brand`), active navigation marker and success indicator |
+| `--color-mint-tint` (`#b5ebe4`) | Text selection background |
+| `--color-mint-wash` (`#e4fbf8`) | Hero panel background and success message boxes |
+| `--color-coral` (`#ff6868`) / `--color-coral-wash` (`#fff0f0`) | Framed card offset on pitch pages and error message boxes |
+| `--color-yellow` (`#ffcf11`) / `--color-yellow-wash` (`#fff9df`) | Warning marks and warning message boxes |
+| `--color-purple` (`#705bfe`) / `--color-purple-wash` (`#f1eeff`) | Secondary notice badges (e.g. `GOOD TO KNOW`) |
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
+| `#001c54` (ink) | `#ffffff` (canvas) | 16.23:1 | WCAG 2.1 relative luminance formula |
+| `#ffffff` (canvas) | `#001c54` (primary button) | 16.23:1 | WCAG 2.1 relative luminance formula |
+| `#46597a` (ink-soft) | `#ffffff` (canvas) | 7.07:1 | WCAG 2.1 relative luminance formula |
+| `#0d51d7` (link) | `#ffffff` (canvas) | 6.61:1 | WCAG 2.1 relative luminance formula |
+| `#001c54` (ink) | `#e4fbf8` (mint-wash) | 15.03:1 | WCAG 2.1 relative luminance formula |
+| `#001c54` (ink) | `#eaf0fd` (blue-tint) | 14.20:1 | WCAG 2.1 relative luminance formula |
+| `#001c54` (ink) | `#fff0f0` (coral-wash) | 14.66:1 | WCAG 2.1 relative luminance formula |
+| `#001c54` (ink) | `#fff9df` (yellow-wash) | 15.35:1 | WCAG 2.1 relative luminance formula |
+| `#001c54` (ink) | `#33dfc8` (mint) | 9.68:1 | WCAG 2.1 relative luminance formula |
 
-- **Our fonts and sizes:** TODO:
-- **Why these colours and fonts fit our users:** TODO:
+- **Our fonts and sizes:** `Hanken Grotesk` (SIL Open Font Licence, loaded via `next/font` in `layout.tsx`, falling back to `system-ui, sans-serif`). Body text is `1.0625rem` (line height `1.65`), small text `0.875rem`, headings use weights `850`–`900` with fluid `clamp()` scaling (`--text-3xl` and `--text-4xl`). Reading line length is capped at `68ch`.
+- **Why these colours and fonts fit our users:** Every text pair exceeds WCAG AA (4.5:1 for normal text), which matters when students check pitch availability outdoors on a phone screen in bright light. Solid flat offsets and heavy geometric headings make pitch cards and action buttons easy to scan quickly.
 
 ## Layout at phone and laptop width
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per main page: how it is laid out at each width. The starter's checks
-look at both widths.
-
-**Example:** On a phone, the events are one column of cards and the filters open from a button. On a
-laptop, the cards are three in a row and the filters stay visible on the left.
-
-</td></tr></table>
-
 | Page | On a phone (390 px wide) | On a laptop (1100 px wide) |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Home (`/`) | Single column: header, mint hero panel with **Book a football pitch**, featured pitch card and test-data notice. | Wide mint hero panel with text on the left and image on the right, followed by the featured pitch card and notice block. |
+| Football pitches (`/pitches`) | Single-column stack of pitch cards (`Corner Park`, `Riverside Pitch`, `Canal Arena`) with full-tap-target **View available slots** buttons. | Centered header banner and clean vertical list of framed pitch cards with comfortable gutters. |
+| Pitch detail (`/pitches/<slug>`) | Single column: breadcrumb, hero panel, **About the pitch**, **At a glance**, **Facilities**, then the booking form. | Two columns below the hero: **About the pitch** and booking card (with **Facilities**) on the left; **At a glance** card pinned on the right. |
+| Facility detail (`/facilities/<slug>`) | Single column showing the facility description and links to matching pitches. | Same calm single-reading-column layout capped at `68ch` for readability. |
+| About / Contact / Privacy | Single reading column with styled rich-text headings (`h2`–`h4`). | Centered reading column capped at `68ch` (`--container-reading`). |
 
 ## The principles we applied
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Name three to five design principles, each with the place on your site where it shows.
-Four principles to start from:
-- **Visibility of system status** (Nielsen's first heuristic): the site shows what is happening.
-- **Error prevention** (also one of Nielsen's ten heuristics): the design stops the most common
-  mistake before a user makes it.
-- **Fitts's Law:** a large target close to the finger or the pointer is easy to hit.
-- **Signifiers:** a button looks like a button, and colour is never the only signal.
-
-The course's module on user experience teaches more: visual perception, the other heuristics of
-Nielsen's ten, and UX patterns with their trade-offs.
-
-**Example:** Visibility of system status: each event says how many seats are left. It shows on the
-events list and on each event's page.
-
-</td></tr></table>
-
 | Principle | What we did | Where it shows on our site |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| **Visibility of system status** (Nielsen #1) | Every slot radio card shows the exact date, start time and remaining availability, and states use words as well as colour (for example `GOOD TO KNOW`, `required`, `optional`). | `/pitches/<slug>` under **Choose a time (required)** and in the test-data notice above **Book this slot**. |
+| **Error prevention** (Nielsen #5) | Slot choices are radio buttons rather than free text, `Number of players` is constrained (`min: 1`, `max: 40`), server hooks verify capacity (`checkPlaces`), and `requestId` prevents duplicate submissions. | Booking form on `/pitches/<slug>` and `Bookings` collection hooks in `src/collections/Bookings.ts`. |
+| **Fitts's Law** | Each time slot is wrapped in a large bordered card around its radio control, and primary actions (**Book a football pitch**, **View available slots**, **Book this slot**) are generous padded buttons. | `/`, `/pitches` and `/pitches/<slug>`. |
+| **Signifiers and colour-independence** | Links are always both blue (`#0d51d7`) and underlined; keyboard focus displays a high-contrast `3px` outline; states always pair background tints with clear text labels. | Site-wide rules in `src/app/(site)/globals.css`. |
 
 ## Forms and feedback
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** For each form, write what the user sees in each of the seven states. Where a state
-cannot happen on a form, say so. Copy the two parts below for each further form. The states:
-- **Empty:** what is required and what is optional.
-- **Pending:** the request is on its way.
-- **Invalid:** an answer is missing or wrong.
-- **Full:** a rule refused the request, for example because the last seat was taken.
-- **Failed:** the request did not get through, or no answer came back.
-- **Repeated:** the same request was sent twice.
-- **Saved:** the confirmation, which says honestly what happened.
-
-**Example:** Full: the last seat was taken while the user was typing. The message says that the
-event is full, the event now shows "Full", and the name and e-mail address stay in the form.
-
-</td></tr></table>
-
-**Form:** TODO: the name of the form, and the page it is on
+**Form:** Pitch booking form on `/pitches/<slug>` (saves into `bookings`).
 
 | State | What the user sees |
 | --- | --- |
-| Empty | TODO: |
-| Pending | TODO: |
-| Invalid | TODO: |
-| Full | TODO: |
-| Failed | TODO: |
-| Repeated | TODO: |
-| Saved | TODO: |
+| Empty | Fields clearly mark `(required)` (**Choose a time**, **Your name**, **Your e-mail address**) and `(optional)` (**Number of players**, **Note**). Helper text on **Note** states the 500-character limit. A notice above the button reminds users that made-up details only should be entered. |
+| Pending | After pressing **Book this slot**, the request is sent to the server action to validate fields and capacity before saving. |
+| Invalid | Missing required fields or an invalid e-mail / out-of-range player count (`1`–`40`) are rejected before saving so the user can correct them. |
+| Full | If another group takes the last place or the slot is deleted while filling the form, the server hook (`checkPlaces` or `requireExistingRelation`) refuses the booking (for a deleted slot: *"This time slot no longer exists. Choose another time slot."*). |
+| Failed | If the server request cannot complete, no partial booking is stored and the user receives an error message so they can try again. |
+| Repeated | Each form holds a unique hidden `requestId`; submitting the same form twice returns the first saved booking instead of creating a duplicate record in `bookings`. |
+| Saved | The form shows confirmation that the booking was saved for the chosen slot, and the record is stored privately under **Bookings** in `/admin` (never shown publicly on `/pitches/<slug>`). |
 
 ## What makes it our own
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Say what differs from the starter beyond its colours: layout, fonts, images, words.
-For a choice you kept from the starter, say why it fits your users.
-
-**Example:** Every event card starts with its date in large type, because users look for a day
-first. We kept the starter's form layout, because most of our users reserve on a phone.
-
-</td></tr></table>
-
-- **What differs from the starter:** TODO: layout, fonts, images, words
-- **What we kept from the starter, and why it fits our users:** TODO:
+- **What differs from the starter:** We adapted the entire domain copy, navigation (`Pitches`), collection labels (`Pitch` / `Pitches`), content model (`facilities` collection with bidirectional many-to-many links and `/facilities/<slug>` pages, `pitchFormat` with `5-a-side` / `7-a-side` / `11-a-side`, and optional `groupSize` / `Number of players` on bookings) to Ghent student football bookings.
+- **What we kept from the starter, and why it fits our users:** We kept the `Hanken Grotesk` typography, high-contrast navy/white/mint palette, solid-offset framed cards, `3px` keyboard focus ring, `prefers-reduced-motion` support and single-page booking form layout, because they meet WCAG AA contrast outdoors on mobile screens and allow organisers to read pitch details and reserve a slot on one page.
