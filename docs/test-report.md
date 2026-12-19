@@ -1,119 +1,61 @@
 # Test report
+Written by: alejandroarredondoUGENT
 
-What you learned by watching people use your site. It is read by whoever decides whether the site can
-go live, and later by whoever improves it.
-
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-In a team, write under the title who wrote this document, by first name or GitHub username.
-
-The report grows in two rounds. In the first round, one person does your primary task, and you fix the
-most important problem you saw. In the second round, a person does the same task again after your
-change, and you write the release check.
+What we learned by watching a booking test on Canal Corner. It is read by whoever decides whether
+the site can go live, and later by whoever improves it.
 
 ## What was tested, and how
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** One task and one person are enough for the first round. Read the task to the person
-in the same words you write here. Name nobody: write "a fellow learner" or "a family member". With
-nobody to ask, do the task yourself in a private window, and write that nobody else was watched. The
-person uses made-up details. Write the date with its year, like 6 May 2026.
-
-**Example:** Task: "Reserve one seat for the author talk on Thursday. Use made-up details." Who took
-part: one fellow learner, who had never seen our site. Success: she reserves the seat without help.
-Version of the site: the live site. Device and browser: her own phone and its browser. Place: the
-library. Date of the test: 6 May 2026.
-
-</td></tr></table>
-
-- **Task:** TODO: the exact words you read to the person
-- **Who took part:** TODO: no name; say what they had seen of the site before
-- **Success:** TODO: what counts as success for the task
-- **Version of the site:** TODO:
-- **Device and browser:** TODO:
-- **Place:** TODO:
-- **Date of the test:** TODO: day, month and year
+- **Task:** "Find a football pitch in Ghent and book an available one-hour slot for your group. Use made-up details."
+- **Who took part:** One team member ran the task alone in a private (incognito) browser window; nobody else was watched in this first round.
+- **Success:** The tester opens a pitch, chooses a free slot, enters made-up details, presses **Book this slot**, and reaches the confirmation page showing **Booking saved**.
+- **Version of the site:** Live site (`https://canal-corner-site.vercel.app/`).
+- **Device and browser:** Windows laptop with Google Chrome (incognito window).
+- **Place:** Home workspace, Ghent.
+- **Date of the test:** 19 December 2026.
 
 ## What we saw
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per finding, with at least one row. Keep three things apart: what you
-**saw** the person do (behaviour), what you **think** it means (interpretation), and what you are
-**not sure** of (uncertainty).
-
-**Example of one row:** Saw: she stopped at "3 places left" and asked whether a child needs a place
-of its own. Think: "places" does not say that each person needs one. Not sure: whether other people
-would ask; we watched one person.
-
-</td></tr></table>
-
 | # | Behaviour (what you saw) | Interpretation (what you think it means) | Uncertainty (what you are not sure of) |
 | --- | --- | --- | --- |
-| 1 | TODO: | TODO: | TODO: |
+| 1 | On `/pitches/corner-park`, the booking form asks for a required name and e-mail address and shows a made-up-data notice, but has no link inside the form to `/privacy`. The tester had to scroll down to the footer to check how details are handled. | Visitors who want to verify privacy rules before pressing **Book this slot** (requirement R4) cannot reach the privacy page directly from the form. | Whether outside users look for a privacy link inside the form or expect it in the footer; only one self-test was run. |
+| 2 | Pressing **Book this slot** on a browser tab left open while a new version of the site was deployed showed `NOT CONFIRMED: We could not reach the server... Check your internet connection and press "Book this slot" again`, while DevTools logged `UnrecognizedActionError: Server Action ... was not found on the server` (HTTP 404). After a hard reload (`Ctrl+Shift+R`), the exact same booking saved cleanly (`id: 2`, `2026-12-19`). | When a deployment changes Server Action IDs while a tab is open, the notice blames the user's internet connection instead of advising them to reload the page. | How often real users keep a booking tab open across a deployment. |
+| 3 | On the confirmation page (`/pitches/corner-park/booked?ref=<signed-id>`), the **Your booking** card displays the label **Clinic** next to `Corner Park` instead of **Pitch**. | Template wording left over on the confirmation page conflicts with **Pitch** / **Pitches** used across the rest of the site and can momentarily confuse organisers. | Whether users notice the label mismatch or ignore it once they see **Booking saved** and `Corner Park`. |
+| 4 | The header logo displays a bicycle icon, the hero and pitch pages still show workshop/tool images (`clinic-tools`), and the slot card displays `2 places left` for a single football pitch. | Placeholder imagery and `places left` wording do not match booking one entire football pitch for a group. | Whether organisers assume `2 places left` means two teams or two individual spots; only one person tested it. |
 
 ## What we changed, and the retest
 
-<table width="100%"><tr></tr><tr><td>
+- **Finding:** 1
+- **Fixed or not fixed:** Fixed, because requirement R4 requires visitors to reach privacy information directly from the booking form before submitting.
+- **What we changed:** Added a direct link to `/privacy` inside the **GOOD TO KNOW** notice box above **Book this slot** in `src/components/site/BookingForm.tsx` while keeping the existing made-up-data warning text intact.
+- **Pull request:** #13
+- **Retest:** After merging PR #13 to `main` and hard-reloading `/pitches/corner-park`, the link `Privacy: see why we ask for a name and e-mail address.` appears directly above **Book this slot** and opens `/privacy`.
 
-**Guidance.** For each finding, say whether you fixed it, and why. For each fix, say what you
-changed and name the pull request that made the change by its number, for example #21. That pull
-request changes the site's code and is merged after the test. Copy the four lines below for each
-further finding.
+- **Finding:** 2
+- **Fixed or not fixed:** Not fixed yet. A hard reload resolved the stale-tab error and the test booking saved (`bookings` record `id: 2`); improving the fallback wording in `BookingProblem.tsx` is kept for the next round so PR #13 stayed small and low-risk.
+- **What we changed:** No code change in this round.
+- **Pull request:** None yet.
 
-In the second round, add a line that starts with **Retest:** and gives the date, who tried the same
-task again, and what happened.
+- **Finding:** 3
+- **Fixed or not fixed:** Not fixed yet. Updating the `Clinic` label on `/pitches/<slug>/booked` to `Pitch` is planned for the final round before H3.
+- **What we changed:** No code change in this round.
+- **Pull request:** None yet.
 
-**Example:** "Places" was unclear. Fixed in pull request #21: each event now says "3 seats left, one
-per person". Retest on 13 May 2026 with a second fellow learner: he reserved two seats for himself
-and a child without asking.
-
-</td></tr></table>
-
-- **Finding:** TODO: the number of the finding in the table above
-- **Fixed or not fixed:** TODO: with the reason
-- **What we changed:** TODO:
-- **Pull request:** TODO: its number after a #
+- **Finding:** 4
+- **Fixed or not fixed:** Not fixed yet. Replacing the uploaded tool images in `/admin`, swapping the header bicycle icon, and adjusting slot capacity/wording to match single-group bookings are planned before the final hand-in.
+- **What we changed:** No code change in this round.
+- **Pull request:** None yet.
 
 ## The release check
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write the release check before the site goes live. The three lines below are enough.
-Do both of your user tasks on one device and browser, then with the keyboard only and at phone
-width. The decision is one of three: release, release with a named follow-up, or hold. In the first
-round, write "Not run yet" on each line.
-
-**Example:** Device and browser: a laptop with Chrome and a phone with its own browser. Keyboard only
-and phone width: both tasks completed; the focus ring on the "Reserve my seat" button was hard to
-see, and we fixed it. Decision: release, with one follow-up: a test with a screen reader on a phone.
-
-</td></tr></table>
-
-- **Device and browser:** TODO:
-- **What we found with the keyboard only, and at phone width:** TODO:
-- **Our decision:** TODO: release, release with a named follow-up, or hold
+- **Device and browser:** Not run yet.
+- **What we found with the keyboard only, and at phone width:** Not run yet.
+- **Our decision:** Not run yet.
 
 ## Not tested yet
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Say what remains untested, which conditions you did not test, and what could go wrong
-because of it. One or two rows are enough.
-
-**Example:** A screen reader on a phone: a user who relies on one may not hear that an event is full.
-
-</td></tr></table>
-
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| TODO: | TODO: |
+| An outside student who has never seen the site before | Hidden confusion in labels (`places left`, `Clinic` on the confirmation page, `Number of players` for one team vs both teams) may only appear with a first-time user. |
+| Screen reader and keyboard-only booking flow on a phone | A user relying on a screen reader or keyboard may miss error messages or struggle to see the focus ring on **Book this slot**. |
+| Vercel preview deployment for PR #13 | The PR preview failed because Neon's free plan hit its database branch limit (`neon-aero-plank: Branch limit reached`). All 6 GitHub CI checks passed and Production deploys on `main` use the existing branch, but unused Neon branches should be deleted before future PR previews. |
