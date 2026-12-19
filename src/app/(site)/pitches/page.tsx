@@ -15,8 +15,9 @@ import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'
 
-const PITCHES_IMAGE = 'clinic-tools'
-
+// The pitch list's picture, from the media library: a floodlit artificial-turf pitch, so users see at
+// once what they are booking. To use another one, upload it in /admin and put its file name here.
+const PITCHES_IMAGE = 'cc-pitches-floodlit'
 export const metadata: Metadata = {
   title: 'Football pitches',
   description: 'Browse fictional football pitches in Ghent and book a one-hour slot for your team.',

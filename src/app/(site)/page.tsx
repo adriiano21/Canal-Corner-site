@@ -15,9 +15,9 @@ import config from '@/payload.config'
 // at once, and the build needs no database.
 export const dynamic = 'force-dynamic'
 
-// The home page's picture, from the media library. To use another one, upload it in /admin and put
-// its file name here.
-const HOME_IMAGE = 'workshop-tools'
+// The home page's picture, from the media library: a corner flag, the "Corner" in Canal Corner.
+// To use another one, upload it in /admin and put its file name here.
+const HOME_IMAGE = 'cc-corner-flag'
 
 export default async function HomePage() {
   const payload = await getPayload({ config })
