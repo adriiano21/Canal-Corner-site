@@ -16,6 +16,7 @@
 // The box that says what went wrong is BookingProblem.tsx, the button BookingSubmitButton.tsx.
 //
 // What to change for your own site: the labels and the words. Keep the hidden fields and the notice.
+import Link from 'next/link'
 import { unstable_rethrow } from 'next/navigation'
 import { createContext, use, useActionState, useEffect, useRef } from 'react'
 import { BookingProblem } from '@/components/site/BookingProblem'
@@ -185,6 +186,9 @@ export function BookingForm(props: BookingFormProps) {
 
         <Notice>
           <p>{MADE_UP_DATA_NOTICE}</p>
+          <p>
+            <Link href="/privacy">Privacy: see why we ask for a name and e-mail address.</Link>
+          </p>
         </Notice>
 
         <BookingSubmitButton />
