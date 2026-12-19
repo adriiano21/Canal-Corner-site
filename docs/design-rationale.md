@@ -22,7 +22,7 @@ bright accents are reserved for framed offsets, focus cues and state marks.
 | `--color-canvas` (`#ffffff`) | Page background and framed card surface |
 | `--color-line` (`#cdd5e4`) | Hairline dividers and light borders |
 | `--color-link` / `--color-focus` (`#0d51d7`) | Underlined links and keyboard focus outline (`3px`, offset `3px`) |
-| `--color-blue-tint` (`#eaf0fd`) | Info notices (for example the test-data reminder above **Book this slot**) |
+| `--color-blue-tint` (`#eaf0fd`) | Info notices (for example the test-data reminder and privacy link above **Book this slot**) |
 | `--color-mint` (`#33dfc8`) | Signature brand accent (`--color-brand`), active navigation marker and success indicator |
 | `--color-mint-tint` (`#b5ebe4`) | Text selection background |
 | `--color-mint-wash` (`#e4fbf8`) | Hero panel background and success message boxes |
@@ -59,7 +59,7 @@ bright accents are reserved for framed offsets, focus cues and state marks.
 
 | Principle | What we did | Where it shows on our site |
 | --- | --- | --- |
-| **Visibility of system status** (Nielsen #1) | Every slot radio card shows the exact date, start time and remaining availability, and states use words as well as colour (for example `GOOD TO KNOW`, `required`, `optional`). | `/pitches/<slug>` under **Choose a time (required)** and in the test-data notice above **Book this slot**. |
+| **Visibility of system status** (Nielsen #1) | Every slot radio card shows the exact date, start time and remaining availability, and states use words as well as colour (for example `GOOD TO KNOW`, `SAVED`, `NOT CONFIRMED`, `required`, `optional`). | `/pitches/<slug>` under **Choose a time (required)**, notice boxes, and `/pitches/<slug>/booked`. |
 | **Error prevention** (Nielsen #5) | Slot choices are radio buttons rather than free text, `Number of players` is constrained (`min: 1`, `max: 40`), server hooks verify capacity (`checkPlaces`), and `requestId` prevents duplicate submissions. | Booking form on `/pitches/<slug>` and `Bookings` collection hooks in `src/collections/Bookings.ts`. |
 | **Fitts's Law** | Each time slot is wrapped in a large bordered card around its radio control, and primary actions (**Book a football pitch**, **View available slots**, **Book this slot**) are generous padded buttons. | `/`, `/pitches` and `/pitches/<slug>`. |
 | **Signifiers and colour-independence** | Links are always both blue (`#0d51d7`) and underlined; keyboard focus displays a high-contrast `3px` outline; states always pair background tints with clear text labels. | Site-wide rules in `src/app/(site)/globals.css`. |
@@ -70,15 +70,15 @@ bright accents are reserved for framed offsets, focus cues and state marks.
 
 | State | What the user sees |
 | --- | --- |
-| Empty | Fields clearly mark `(required)` (**Choose a time**, **Your name**, **Your e-mail address**) and `(optional)` (**Number of players**, **Note**). Helper text on **Note** states the 500-character limit. A notice above the button reminds users that made-up details only should be entered. |
-| Pending | After pressing **Book this slot**, the request is sent to the server action to validate fields and capacity before saving. |
-| Invalid | Missing required fields or an invalid e-mail / out-of-range player count (`1`–`40`) are rejected before saving so the user can correct them. |
-| Full | If another group takes the last place or the slot is deleted while filling the form, the server hook (`checkPlaces` or `requireExistingRelation`) refuses the booking (for a deleted slot: *"This time slot no longer exists. Choose another time slot."*). |
-| Failed | If the server request cannot complete, no partial booking is stored and the user receives an error message so they can try again. |
-| Repeated | Each form holds a unique hidden `requestId`; submitting the same form twice returns the first saved booking instead of creating a duplicate record in `bookings`. |
-| Saved | The form shows confirmation that the booking was saved for the chosen slot, and the record is stored privately under **Bookings** in `/admin` (never shown publicly on `/pitches/<slug>`). |
+| Empty | Fields clearly mark `(required)` (**Choose a time**, **Your name**, **Your e-mail address**) and `(optional)` (**Number of players**, **Note**). Helper text on **Note** states the 500-character limit. A **GOOD TO KNOW** notice above the button reminds users to enter made-up details only and links directly to `/privacy` (added in PR #13). |
+| Pending | After pressing **Book this slot**, the button changes to **Saving your booking…** and is disabled until the server answers. |
+| Invalid | The form returns with every typed value kept, moves keyboard focus to the summary box at the top (`BookingProblem`), and displays a message under each invalid field (`FieldError`, linked via `aria-invalid` and `aria-describedby`). |
+| Full | If another group takes the last place or the slot is deleted while filling the form, the server hook (`checkPlaces` or `requireExistingRelation`) refuses the booking, clears the chosen slot, and refreshes available slots (for a deleted slot: *"This time slot no longer exists. Choose another time slot."*). |
+| Failed | Server errors show *"Your booking was not saved because of a problem on our side. Please try again in a minute."* A lost answer or stale tab after a deploy shows **NOT CONFIRMED** (*"We could not reach the server, so we cannot say whether your booking was saved."*), keeping all typed values and the same `requestId`. |
+| Repeated | Each form holds a unique hidden `requestId`; submitting the same form twice returns the first saved booking instead of creating a duplicate record in `bookings`. Reusing a saved form for another time or e-mail shows *"This form already saved a booking. Reload the page to make another booking."* |
+| Saved | The browser redirects to `/pitches/<slug>/booked?ref=<signed-id>`, showing **Booking saved** (**SAVED**), the **Your booking** summary card (without showing personal name/e-mail or other bookings), and links **Back to the pitch** and **Home**. The record is stored privately under **Bookings** in `/admin`. |
 
 ## What makes it our own
 
-- **What differs from the starter:** We adapted the entire domain copy, navigation (`Pitches`), collection labels (`Pitch` / `Pitches`), content model (`facilities` collection with bidirectional many-to-many links and `/facilities/<slug>` pages, `pitchFormat` with `5-a-side` / `7-a-side` / `11-a-side`, and optional `groupSize` / `Number of players` on bookings) to Ghent student football bookings.
+- **What differs from the starter:** We adapted the domain copy, navigation (`Pitches`), collection labels (`Pitch` / `Pitches`), content model (`facilities` collection with bidirectional many-to-many links and `/facilities/<slug>` pages, `pitchFormat` with `5-a-side` / `7-a-side` / `11-a-side`, optional `groupSize` / `Number of players` on bookings) and added a direct `/privacy` link in the booking form notice (PR #13) for Ghent student football bookings.
 - **What we kept from the starter, and why it fits our users:** We kept the `Hanken Grotesk` typography, high-contrast navy/white/mint palette, solid-offset framed cards, `3px` keyboard focus ring, `prefers-reduced-motion` support and single-page booking form layout, because they meet WCAG AA contrast outdoors on mobile screens and allow organisers to read pitch details and reserve a slot on one page.
