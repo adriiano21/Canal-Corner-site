@@ -15,7 +15,7 @@ The collection the transactional task saves into is named in `src/course-check.c
 | Pitch format (5-a-side, 7-a-side, 11-a-side) | Does this pitch fit the number of players in my group? | Club pitch specifications in `/admin` → Pitches | Club coordinator (content editor) | Pitch detail (`/pitches/<slug>`) | written |
 | Facilities (e.g. Floodlights, Changing rooms) | What amenities does the pitch have? | Club inventory in `/admin` → Facilities | Club coordinator (content editor) | Pitch detail (`/pitches/<slug>`), Facility detail (`/facilities/<slug>`) | written |
 | Bookable time slots and remaining capacity | Which one-hour slots are available right now? | Live slot schedule in `/admin` → Time Slots (stored in UTC, shown in Brussels time) | Club coordinator (content editor) | Pitch detail (`/pitches/<slug>`) | written |
-| Test bookings (organiser name, e-mail, players, note) | Is the slot reserved for my group, and who booked each slot? | Submitted through the booking form and stored in `/admin` → Bookings (editors only) | Match organiser submits; club coordinator reads in `/admin` | Pitch detail confirmation state (never publicly listed); `/admin` → Bookings | written |
+| Test bookings (organiser name, e-mail, players, note) | Is the slot reserved for my group, and who booked each slot? | Submitted through the booking form and stored in `/admin` → Bookings (editors only) | Match organiser submits; club coordinator reads in `/admin` | Confirmation page (`/pitches/<slug>/booked`, signed link, never lists other bookings); `/admin` → Bookings | written |
 | Club info, contact details and privacy notice | Who runs the site, how do I get in touch, and how is my data handled? | Club pages in `/admin` → Pages and `Site facts` | Releases and content editor | About (`/about`), Contact (`/contact`), Privacy (`/privacy`) | written |
 
 ## Content model
@@ -50,21 +50,21 @@ once). The optional `/account` route stays disabled while `MEMBERS_AREA` is off.
 | --- | --- | --- | --- |
 | Home | `/` | Introduces Canal Corner, highlights a featured pitch and explains test-only booking rules. | `/pitches`, `/pitches/<slug>`, `/about`, `/contact`, `/privacy` |
 | Football pitches | `/pitches` | Lists all available pitches (`Corner Park`, `Riverside Pitch`, `Canal Arena`) with day, hours and summary. | `/pitches/<slug>` |
-| Pitch detail and booking | `/pitches/<slug>` | Shows pitch details (`At a glance`: when, pitch format, place), linked facilities, available time slots and the booking form. | `/pitches`, `/facilities/<slug>`, booking confirmation state |
+| Pitch detail and booking | `/pitches/<slug>` | Shows pitch details (`At a glance`: when, pitch format, place), linked facilities, available time slots and the booking form (including a link to `/privacy`). | `/pitches`, `/facilities/<slug>`, `/privacy`, `/pitches/<slug>/booked?ref=<signed-id>` |
 | Facility detail | `/facilities/<slug>` | Shows one facility's description and links back to every pitch offering it. | `/pitches/<slug>` |
 | About | `/about` | Explains the fictional club and the course project. | Home, `/pitches`, `/contact`, `/privacy` |
 | Contact | `/contact` | Shows how to reach the club for questions. | Home, `/pitches`, `/about`, `/privacy` |
 
 | Page that does not count | Address |
 | --- | --- |
-| The confirmation page | Inline confirmation state shown on `/pitches/<slug>` after submitting **Book this slot** |
+| The confirmation page | `/pitches/<slug>/booked` (opened after submitting **Book this slot** with a signed `?ref=` query) |
 | The privacy page | `/privacy` |
 | The not-found page | `not-found.tsx` (shown for any address that does not exist on the site) |
 
 ## Navigation labels
 
 - **The words in our main menu:** `Home`, `Pitches`, `About`, `Contact` (footer under `MORE`: `About`, `Contact`, `Privacy`).
-- **Why users will understand these words:** Players looking for a match call them "pitches", not "clinics" or "venues". Keeping only four top-level items avoids wrapping or clutter on phones while keeping `Privacy` accessible in the footer on every page.
+- **Why users will understand these words:** Players looking for a match call them "pitches", not "clinics" or "venues". Keeping only four top-level items avoids wrapping or clutter on phones while keeping `Privacy` accessible in the footer on every page (and directly inside the booking form notice).
 
 ## Each user task, step by step
 
@@ -74,7 +74,7 @@ once). The optional `/account` route stays disabled while `MEMBERS_AREA` is off.
 2. On `/pitches`, select a pitch (for example **Corner Park**) by choosing **View available slots**.
 3. On `/pitches/corner-park`, scroll to **Book a time slot** and select an available slot under **Choose a time (required)** (for example **Saturday 26 December, 10:00**).
 4. Fill in **Your name (required)** and **Your e-mail address (required)** using made-up test details, optionally fill in **Number of players (optional)** and **Note (optional)**, and choose **Book this slot**.
-5. The page displays confirmation that the booking is saved, and the record appears under **Bookings** in `/admin`.
+5. The browser opens `/pitches/corner-park/booked?ref=<signed-id>`, displaying **Booking saved** (**SAVED**) and the **Your booking** summary without listing other bookings; the record appears under **Bookings** in `/admin`.
 
 **Task 2 (secondary, informational):** Find a pitch that suits the number of players and check when it is available.
 
