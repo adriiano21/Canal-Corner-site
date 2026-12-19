@@ -15,19 +15,20 @@
  *       --font-heading: var(--font-fraunces), system-ui, serif;
  *
  * What the groups are for:
- * - Colour. The colours of the course "Building better websites": navy ink for text and frames, a white
- *   canvas, blue for links and the keyboard focus ring, and four bright accents (mint, purple, coral,
- *   yellow) with a lighter "tint" and an even lighter "wash" each. Text on a coloured background stays
- *   navy: the bright accents mark parts and states; they are never the colour of running text, because
- *   most of them are too light to read on white.
+ * - Colour. Canal Corner's own colours: a deep "canal at night" blue for text and frames, a chalk-white
+ *   canvas like the lines of a pitch, canal blue for links and the keyboard focus ring, and four accents
+ *   with a lighter "tint" and an even lighter "wash" each: pitch green (mint), canal teal (purple),
+ *   corner-flag orange (coral) and floodlight yellow (yellow). The token names are still the starter's, so
+ *   every component keeps working; only their values changed. Text on a coloured background stays ink:
+ *   the accents mark parts and states, and are never the colour of running text.
  * - States. success, warning, error and info each have a colour and a light background. A state is
  *   never shown by colour alone: there is always a word too ("Error", "Saved").
- * - Type. Hanken Grotesk (SIL Open Font Licence, free to share) for headings and text. The course
- *   itself uses GT Flexa and Atlas Grotesk, but those fonts are bought, and their licence does not
- *   allow giving them away in a template. Hanken Grotesk was already the course's own back-up font.
- *   Headings are very heavy (800 to 900) to echo GT Flexa Black. If the font cannot load, the browser
- *   uses its own system font. Sizes grow by about a quarter per step; the big ones grow with the
- *   window (clamp). --container-reading keeps lines of text short enough to read (about 68 letters).
+ * - Type. Barlow Condensed for headings and Hanken Grotesk for text, both under the SIL Open Font Licence,
+ *   free to share. The narrow, heavy headings recall a stadium scoreboard; the main heading (h1) is in
+ *   capitals for the same reason. Hanken Grotesk stays for text because it reads well in forms. If a font
+ *   cannot load, the browser uses its own system font. Sizes grow by about a quarter per step; the big ones
+ *   grow with the window (clamp). --container-reading keeps lines of text short enough to read (about 68
+ *   letters).
  * - Space. Related things sit close together (--spacing-stack); separate groups get much more room
  *   (--spacing-section). --spacing-gutter is the room between the content and the edge of the window.
  * - Shape. Rounded corners, thin navy frames, and a SOLID coloured offset to the right and below a
@@ -39,30 +40,31 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Colour: the course palette */
-  --color-ink: #001c54;
-  --color-ink-soft: #46597a;
-  --color-canvas: #ffffff;
-  --color-line: #cdd5e4;
-  --color-link: #0d51d7;
-  --color-focus: #0d51d7;
-  --color-blue-tint: #eaf0fd;
+  /* Colour: Canal Corner's palette. The names are the starter's; each comment says what it is now. */
+  --color-ink: #0b2533; /* canal at night: text and frames */
+  --color-ink-soft: #4b6470;
+  --color-canvas: #fbfaf6; /* chalk white, like the lines of a pitch */
+  --color-line: #d3dcd8;
+  --color-link: #0b6e8c; /* canal blue */
+  --color-focus: #0b6e8c;
+  --color-blue-tint: #e5f2f5;
 
-  --color-mint: #33dfc8;
-  --color-mint-tint: #b5ebe4;
-  --color-mint-wash: #e4fbf8;
-  --color-purple: #705bfe;
-  --color-purple-tint: #ccc2ff;
-  --color-purple-wash: #f1eeff;
-  --color-coral: #ff6868;
-  --color-coral-tint: #ffb5b5;
-  --color-coral-wash: #fff0f0;
-  --color-yellow: #ffcf11;
-  --color-yellow-tint: #ffeeac;
-  --color-yellow-wash: #fff9df;
+  --color-mint: #2fbf71; /* pitch green */
+  --color-mint-tint: #b9ebcf;
+  --color-mint-wash: #e8f6ec;
+  --color-purple: #1d8fa6; /* canal teal */
+  --color-purple-tint: #b6e0e8;
+  --color-purple-wash: #e8f5f8;
+  --color-coral: #ff6b3d; /* corner-flag orange */
+  --color-coral-tint: #ffc2ad;
+  --color-coral-wash: #fff0e9;
+  --color-yellow: #ffd23f; /* floodlight yellow */
+  --color-yellow-tint: #ffeca8;
+  --color-yellow-wash: #fff9e0;
 
-  /* The site's signature colour: offsets behind framed items, the marker on the current page. */
-  --color-brand: var(--color-mint);
+  /* The site's signature colour, the corner flag: offsets behind framed items, the marker on the page
+     you are on. */
+  --color-brand: var(--color-coral);
 
   /* States: a colour for marks, a light background for boxes. The text on them stays ink. */
   --color-success: var(--color-mint);
@@ -75,8 +77,7 @@
   --color-info-wash: var(--color-blue-tint);
 
   /* Type: next/font (in layout.tsx) puts the font's real name in --font-hanken-grotesk. */
-  --font-heading: var(--font-hanken-grotesk), system-ui, sans-serif;
-  --font-body: var(--font-hanken-grotesk), system-ui, sans-serif;
+  --font-heading: var(--font-barlow-condensed), system-ui, sans-serif;  --font-body: var(--font-hanken-grotesk), system-ui, sans-serif;
   --font-sans: var(--font-body);
 
   --text-sm: 0.875rem;
@@ -152,6 +153,16 @@
 @utility offset-* {
   --offset-color: --value(--color-*);
 }
+/* Mowed grass: wide light-green stripes, like a pitch seen from the stand. Used behind the home page's
+   hero. Both stripes are light, so ink text on them keeps a contrast above 13:1 (ink-soft above 5:1). */
+@utility pitch-stripes {
+  background-color: var(--color-mint-wash);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 4rem,
+    color-mix(in srgb, var(--color-mint-tint) 45%, transparent) 4rem 8rem
+  );
+}
 
 @layer base {
   html {
@@ -176,8 +187,12 @@
     text-wrap: balance;
   }
 
+    /* The main heading in capitals, like a scoreboard. Only the look changes: screen readers still read
+     the words as they are written. */
   h1 {
     font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
   }
 
   /* Links are blue AND underlined: colour alone is not enough for everyone to spot a link. */

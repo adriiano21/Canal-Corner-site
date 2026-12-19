@@ -2,7 +2,7 @@
 // the page itself in <main>, and the footer. The admin (/admin) has its own frame in (payload).
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata } from 'next'
-import { Hanken_Grotesk } from 'next/font/google'
+import { Barlow_Condensed, Hanken_Grotesk } from 'next/font/google'
 import type { ReactNode } from 'react'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
@@ -16,7 +16,15 @@ const hanken = Hanken_Grotesk({
   display: 'swap',
   variable: '--font-hanken-grotesk',
 })
-
+// Barlow Condensed, for headings (globals.css, --font-heading): narrow and heavy, like a scoreboard. Also
+// free to share (SIL Open Font Licence) and served from this site. It has no variable version, so the
+// weights the headings use are listed.
+const barlow = Barlow_Condensed({
+  subsets: ['latin'],
+  weight: ['700', '800', '900'],
+  display: 'swap',
+  variable: '--font-barlow-condensed',
+})
 export const metadata: Metadata = {
   // The site's name on the home page's tab; every other page gives its own part, and the name is added
   // after it (src/content/campus-cycle.ts, SITE_TITLE).
@@ -27,7 +35,7 @@ export const metadata: Metadata = {
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={hanken.variable}>
+      <html lang="en" className={`${hanken.variable} ${barlow.variable}`}>
       <body className="flex min-h-screen flex-col">
         <Header />
         {/* tabIndex -1: the skip link can move the keyboard's focus here in every browser. It is not a
