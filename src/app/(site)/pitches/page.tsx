@@ -106,7 +106,7 @@ export default async function PitchesPage({ searchParams }: Props = {}) {
               <FramedCard
                 title={pitch.name}
                 href={`/pitches/${pitch.slug}`}
-                accent="primary"
+                accent="mint"
               >
                 <p className="font-semibold">{formatWhen(pitch)}</p>
                 <p>{pitch.summary}</p>
