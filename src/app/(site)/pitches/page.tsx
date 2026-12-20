@@ -10,6 +10,7 @@ import { PageTitle } from '@/components/site/PageTitle'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
+import { DEFAULT_PITCH_IMAGE, PITCH_IMAGES } from '@/content/campus-cycle'
 import { formatWhen, imageFrom } from '@/lib/format'
 import config from '@/payload.config'
 
@@ -54,11 +55,27 @@ export default async function PitchesPage({ searchParams }: Props = {}) {
   const picture = (
     await payload.find({
       collection: 'media',
-      where: { filename: { equals: PITCHES_IMAGE } },
+      where: { filename: { contains: PITCHES_IMAGE } },
       depth: 0,
       limit: 1,
     })
   ).docs[0]
+
+
+  // Each pitch's own picture, in one question to the database: every photo whose name starts with
+  // "cc-pitch-" (src/content/campus-cycle.ts, PITCH_IMAGES).
+  const pitchPictures = (
+    await payload.find({
+      collection: 'media',
+      where: { filename: { contains: 'cc-pitch-' } },
+      depth: 0,
+      limit: 20,
+    })
+  ).docs
+  const pictureFor = (format: string | null | undefined) => {
+    const name = PITCH_IMAGES[format ?? ''] ?? DEFAULT_PITCH_IMAGE
+    return pitchPictures.find((media) => media.filename?.startsWith(`${name}.`))
+  }
 
   return (
     <div className="grid gap-block pb-6">
@@ -107,6 +124,7 @@ export default async function PitchesPage({ searchParams }: Props = {}) {
               <FramedCard
                 title={pitch.name}
                 href={`/pitches/${pitch.slug}`}
+                image={imageFrom(pictureFor(pitch.pitchFormat))}
                 accent="mint"
               >
                 <p className="font-semibold">{formatWhen(pitch)}</p>
