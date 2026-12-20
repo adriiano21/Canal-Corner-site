@@ -153,7 +153,7 @@ export default async function ClinicPage({ params }: Props) {
               </Notice>
             ) : allFull ? (
               <Notice tone="warning" label="Fully booked">
-                <p className="font-semibold">Every time slot is full.</p>
+                <p className="font-semibold">Every time slot is booked.</p>
                 <p>Check this page again later: a place frees up when someone cancels.</p>
               </Notice>
             ) : (

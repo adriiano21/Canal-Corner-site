@@ -91,7 +91,7 @@ export default async function BookedPage({ params, searchParams }: Props) {
         <section aria-labelledby="booking" className="framed grid gap-4 p-6 offset-mint">
           <h2 id="booking" className="text-xl">Your booking</h2>
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">
-            <dt className="text-ink-soft">Clinic</dt>
+            <dt className="text-ink-soft">Pitch</dt>
             <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">{clinic.name}</dd>
             <dt className="text-ink-soft">Time</dt>
             <dd className="font-semibold">{formatSlotTime(slot.startsAt)}</dd>
