@@ -56,3 +56,14 @@ export const MADE_UP_DATA_NOTICE = 'This is a practice project: use made-up deta
 // What the booking confirmation page shows after a booking was saved.
 export const BOOKING_CONFIRMATION = `Your booking is saved. ${MADE_UP_DATA_NOTICE}`
 
+
+// Each pitch's picture, chosen by its format (the "Pitch format" field in /admin): the file name of a
+// photo in the media library, without ".jpg". The pitch list and each pitch's page both read it here,
+// so they always show the same photo. A pitch without a format shows DEFAULT_PITCH_IMAGE. To use
+// another photo, upload it in /admin and put its file name here.
+export const PITCH_IMAGES: Record<string, string> = {
+  '5-a-side': 'cc-pitch-5',
+  '7-a-side': 'cc-pitch-7',
+  '11-a-side': 'cc-pitch-11',
+}
+export const DEFAULT_PITCH_IMAGE = 'cc-pitch-7'

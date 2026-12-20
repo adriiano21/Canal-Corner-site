@@ -15,15 +15,14 @@ import { BookingForm } from '@/components/site/BookingForm'
 import { Notice } from '@/components/site/Notice'
 import { PageTitle } from '@/components/site/PageTitle'
 import { ParentLink } from '@/components/site/ParentLink'
+import { DEFAULT_PITCH_IMAGE, PITCH_IMAGES } from '@/content/campus-cycle'
 import { formatSlotTime, formatWhen, imageFrom } from '@/lib/format'
 import { membersAreaOn, signedInMember } from '@/lib/membersArea'
 import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'
 
-// The pitch page's picture, from the media library. To use another one, upload it in /admin and put
-// its file name here.
-const PITCH_IMAGE = 'cc-pitch-7'
+
 type Props = { params: Promise<{ slug: string }> }
 
 // cache(): the page and its browser-tab title ask for the same record once per visit.
@@ -80,7 +79,9 @@ export default async function ClinicPage({ params }: Props) {
   }))
   const allFull = slots.length > 0 && slots.every((slot) => slot.placesLeft === 0)
 
-  const picture = (await payload.find({ collection: 'media', where: { filename: { contains: PITCH_IMAGE } }, limit: 1 })).docs[0]
+  // This pitch's own picture, chosen by its format (src/content/campus-cycle.ts, PITCH_IMAGES).
+  const pictureName = PITCH_IMAGES[clinic.pitchFormat ?? ''] ?? DEFAULT_PITCH_IMAGE
+  const picture = (await payload.find({ collection: 'media', where: { filename: { contains: pictureName } }, limit: 1 })).docs[0]
   // The place, from the Site facts global (src/globals/SiteFacts.ts).
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
 
