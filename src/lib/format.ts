@@ -39,10 +39,13 @@ export function formatSlotTime(startsAt: string | Date): string {
   return `${day}, ${time}`
 }
 
-/** How many places a time slot still has, in words: "2 places left", "1 place left" or "Full". */
+/**
+ * Whether a time slot can still be booked, in words: "Available" or "Booked". One booking takes the
+ * whole pitch for the hour, so a slot is either free or taken; how many places it has does not matter
+ * to the user.
+ */
 export function placesLabel(placesLeft: number): string {
-  if (placesLeft <= 0) return 'Full'
-  return placesLeft === 1 ? '1 place left' : `${placesLeft} places left`
+  return placesLeft <= 0 ? 'Booked' : 'Available'
 }
 
 /**
