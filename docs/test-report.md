@@ -48,9 +48,15 @@ the site can go live, and later by whoever improves it.
 
 ## The release check
 
-- **Device and browser:** Not run yet.
-- **What we found with the keyboard only, and at phone width:** Not run yet.
-- **Our decision:** Not run yet.
+- **Date:** 2026-12-23
+- **Device and browser:** Windows laptop, Microsoft Edge (mobile width checked in DevTools responsive mode, not a physical phone).
+- **Network:** Home Wi-Fi.
+- **Repeat primary task with another person (after hand-in 2):** A friend completed the booking from a smartphone and reported via message that it worked without issues; the test booking was deleted in `/admin` afterwards. Session was not observed live, and the friend's phone model, browser, and network were not recorded.
+- **What we found with the keyboard only, and at phone width:**
+  - **Keyboard-only (primary task — Canal Arena booking):** Completed using `Tab`/`Enter` with visible focus outline on **Book this slot**, reaching `/booked` where the label now reads **Pitch** (`Canal Arena`, `Saturday 4 December, 18:30`) instead of `Clinic`. The test booking (`test@example.com`, `4 Dec 2027, 18:30`) was deleted in `/admin` afterwards and the slot became available again. Second task: not run (not defined in this report).
+  - **Phone width (`390 px`, primary task):** Checked across `/`, `/pitches`, `/pitches/canal-arena`, and `/contact` in Edge DevTools responsive mode with no horizontal overflow or Console errors reported. Layout note: the navigation bar wraps onto two rows on narrow width (screenshot taken at `400 px` before resizing to `390 px`). Second task: not run (not defined in this report).
+- **What we did not test in this release check:** A second task (`both tasks` in Step 6, not defined in this report), live observation of the friend's phone test, the friend's device/browser/network, screen reader, and slow/throttled network.
+- **Our decision:** Ready for release with known open items (Finding 2 stale-tab error wording remains unfixed; the second task and friend's device/network details were not verified).
 
 ## Not tested yet
 
