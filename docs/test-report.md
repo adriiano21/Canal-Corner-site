@@ -68,7 +68,7 @@ These checks used made-up test data on the live site.
 
 - **R2 - Find a pitch and check availability:** `/pitches` showed the 5-, 7- and 11-a-side formats. Canal Arena showed 7-a-side and an available slot before any personal details were entered.
 - **R3 - Prevent a double booking:** The first test booking reached its confirmation. In a second browser window, trying the same slot showed **Fully booked** and did not confirm another booking. An editor confirmed exactly one booking was listed in `/admin`, deleted it, and the slot then became available again.
-- **R4 - Keep booking details private:** The privacy page explained that the name and e-mail address are used to manage the test booking. The first InPrivate attempt showed a blank page body. After a new test booking, its confirmation URL rendered correctly in Edge InPrivate and showed the pitch, time and place, but not `R4 Test User` or `test@example.com`. R4 passed. Cleanup is pending: delete this test booking in `/admin`.
+- **R4 - Keep booking details private:** The privacy page explained that the name and e-mail address are used to manage the test booking. The first InPrivate attempt showed a blank page body. After a new test booking, its confirmation URL rendered correctly in Edge InPrivate and showed the pitch, time and place, but not `R4 Test User` or `test@example.com`. R4 passed. The test booking was deleted in `/admin` after verification.
 - **R5 - Mobile loading speed:** Three Lighthouse 13.6.0 mobile Navigation runs on `/pitches` measured LCPs of **3,110 ms**, **2,235 ms** and **2,147 ms**. The median was **2,235 ms (2.235 s)**, meeting the 3.0-second limit.
 
 ## Not tested yet

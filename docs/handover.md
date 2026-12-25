@@ -35,18 +35,17 @@ password, a secret or a connection string in this file.
 1. **Custom analytics event tracking (`booking_saved`, `filter_used`) on a free plan:** as documented in `docs/decisions/analytics.md`, Vercel's free Hobby plan does not include custom events. Without upgrading to Pro/Enterprise or switching tools, the club cannot count completed bookings or filter usage in Vercel Analytics.
 2. **Secondary task with an outside user:** the R2 live check passed on 25 December 2026, but no outside user has been observed doing this task, using only a keyboard, or at phone width. The team does not know where a user might hesitate.
 3. **Simultaneous booking race:** the two-window test passed when the second booking was submitted after the first, but simultaneous requests were not tested.
-4. **Test booking cleanup:** the R4 privacy check passed, but its made-up test booking still needs to be deleted from `/admin`.
-5. **Database backup and restore procedure:** no backup copy has been restored on test data. Without a tested restore process, accidental deletion or corruption could permanently lose bookings.
-6. **Account transfer and club handover:** the repository lives under `adriiano21` and Vercel/Neon/Blob account ownership is unconfirmed. Without transferring these accounts to the club, the site cannot be maintained once the team leaves.
+4. **Database backup and restore procedure:** no backup copy has been restored on test data. Without a tested restore process, accidental deletion or corruption could permanently lose bookings.
+5. **Account transfer and club handover:** the repository lives under `adriiano21` and Vercel/Neon/Blob account ownership is unconfirmed. Without transferring these accounts to the club, the site cannot be maintained once the team leaves.
 
 - **What does not work yet, or could break:**
   - `docs/requirements.md` records R1–R5 as passed. PR #15 also references "requirement R3" for the Opening hours link, which does not match R3 (double-booking prevention) in `docs/requirements.md`.
   - `docs/test-report.md` records Findings 3 and 4 as fixed. Finding 2 (the stale-tab error message) remains unfixed, and the secondary task has not been observed with an outside user, keyboard-only or at phone width.
   - Vercel Web Analytics custom events (`booking_saved`, `filter_used`) will not record if the Vercel project uses the Hobby plan, and the Vercel Analytics dashboard itself has not been checked directly. On Hobby, collection keeps only 1 month of history and pauses after a 3-day grace period if monthly events exceed 50,000.
-  - No database restore test has been run. The prescribed sequential double-booking test passed, but a simultaneous booking race was not tested. The made-up R4 test booking still needs cleanup in `/admin`.
+  - No database restore test has been run. The prescribed sequential double-booking test passed, but a simultaneous booking race was not tested.
 - **What to do about it:**
   - Confirm with `adriiano21` which account owns Vercel, Neon and Vercel Blob, check the Vercel plan (`Hobby` vs. `Pro`), inspect the Analytics dashboard, and update the owner table above before final handover.
-  - Delete the R4 test booking from `/admin`, and observe an outside user doing the secondary task. Repeat the secondary task with a keyboard and at phone width.
+  - Observe an outside user doing the secondary task. Repeat the secondary task with a keyboard and at phone width.
   - Set up a scheduled Neon backup and run one test restore before handing the site to real organisers.
 
 ## How you will know it works
