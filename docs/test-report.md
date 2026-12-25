@@ -60,12 +60,22 @@ the site can go live, and later by whoever improves it.
   - **Phone width (`390 px`, primary task):** Checked in Edge DevTools responsive mode across `/`, `/pitches`, `/pitches/canal-arena`, and `/contact`, with no horizontal overflow or Console errors reported. The navigation wraps onto two rows. The initial screenshot showed `400 px`; the width was then changed to `390 px`.
   - **Phone width (`390 px`, secondary task):** Not run.
 - **What we did not test in this release check:** The secondary task with keyboard or at `390 px`; live observation of the friend's phone test; the friend's phone model, browser and network; a screen reader; and a slow or throttled network.
-- **Our decision:** Ready for release with known open items (Finding 2 stale-tab error wording remains unfixed; the second task and friend's device/network details were not verified).
+- **Our decision at the time:** Ready for release with known open items (Finding 2 stale-tab error wording remained unfixed; the second task and friend's device/network details were not verified).
+
+## Additional live checks (2026-12-25)
+
+These checks used made-up test data on the live site.
+
+- **R2 - Find a pitch and check availability:** `/pitches` showed the 5-, 7- and 11-a-side formats. Canal Arena showed 7-a-side and an available slot before any personal details were entered.
+- **R3 - Prevent a double booking:** The first test booking reached its confirmation. In a second browser window, trying the same slot showed **Fully booked** and did not confirm another booking. An editor confirmed exactly one booking was listed in `/admin`, deleted it, and the slot then became available again.
+- **R4 - Keep booking details private:** The privacy link and its explanation were visible. Edge InPrivate showed the booking-confirmation page title, but its page body was blank, so the absence of the test name and e-mail address could not be confirmed. R4 remains not yet.
+- **R5 - Mobile loading speed:** Three Lighthouse 13.6.0 mobile Navigation runs on `/pitches` measured LCPs of **3,110 ms**, **2,235 ms** and **2,147 ms**. The median was **2,235 ms (2.235 s)**, meeting the 3.0-second limit.
 
 ## Not tested yet
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
 | A live observation of an outside user doing the booking | The friend reported success by message, but nobody observed where they hesitated or what they expected. |
+| Whether the private-window booking confirmation exposes test contact details (R4) | The confirmation page body was blank in Edge InPrivate, so the name and e-mail address could not be checked. |
 | Screen reader and keyboard-only booking flow on a physical phone | A user relying on a screen reader or using a keyboard on a phone may miss error messages or struggle to see the focus ring. |
 | Vercel preview deployment for PR #13 | The PR preview failed because Neon's free plan hit its database branch limit (`neon-aero-plank: Branch limit reached`). All 6 GitHub CI checks passed and Production deploys on `main` use the existing branch, but unused Neon branches should be deleted before future PR previews. |
