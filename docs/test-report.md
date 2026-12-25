@@ -70,11 +70,13 @@ These checks used made-up test data on the live site.
 - **R3 - Prevent a double booking:** The first test booking reached its confirmation. In a second browser window, trying the same slot showed **Fully booked** and did not confirm another booking. An editor confirmed exactly one booking was listed in `/admin`, deleted it, and the slot then became available again.
 - **R4 - Keep booking details private:** The privacy page explained that the name and e-mail address are used to manage the test booking. The first InPrivate attempt showed a blank page body. After a new test booking, its confirmation URL rendered correctly in Edge InPrivate and showed the pitch, time and place, but not `R4 Test User` or `test@example.com`. R4 passed. The test booking was deleted in `/admin` after verification.
 - **R5 - Mobile loading speed:** Three Lighthouse 13.6.0 mobile Navigation runs on `/pitches` measured LCPs of **3,110 ms**, **2,235 ms** and **2,147 ms**. The median was **2,235 ms (2.235 s)**, meeting the 3.0-second limit.
+- **R2 - Secondary task with keyboard only (self-test):** Starting at Home, `Tab` and `Enter` opened `/pitches`; keyboard navigation then opened Canal Arena. The page showed 7-a-side, one booked slot and one available slot before any personal details were entered. No booking was submitted. This was not an outside-user observation.
+- **R2 - Secondary task at phone width (self-test):** At a 390 px CSS viewport on `/pitches/canal-arena`, the navigation wrapped onto two rows, the booking form remained readable, and there was no horizontal overflow. This was a browser viewport check, not a physical phone test.
 
 ## Not tested yet
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| A live observation of an outside user doing the booking | The friend reported success by message, but nobody observed where they hesitated or what they expected. |
+| A live observation of an outside user doing either task | The friend reported booking success by message, but nobody observed where they hesitated or what they expected; the secondary task has not been tried by an outside user. |
 | Screen reader and keyboard-only booking flow on a physical phone | A user relying on a screen reader or using a keyboard on a phone may miss error messages or struggle to see the focus ring. |
 | Vercel preview deployment for PR #13 | The PR preview failed because Neon's free plan hit its database branch limit (`neon-aero-plank: Branch limit reached`). All 6 GitHub CI checks passed and Production deploys on `main` use the existing branch, but unused Neon branches should be deleted before future PR previews. |
