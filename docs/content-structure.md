@@ -43,17 +43,18 @@ course-check compatibility.
 
 ## Sitemap
 
-Six public pages are reachable from the home page through links (each dynamic record template counts
+Seven public pages are reachable from the home page through links (each dynamic record template counts
 once). The optional `/account` route stays disabled while `MEMBERS_AREA` is off.
 
 | Page | Address | Its job | Leads to |
 | --- | --- | --- | --- |
-| Home | `/` | Introduces Canal Corner, highlights a featured pitch and explains test-only booking rules. | `/pitches`, `/pitches/<slug>`, `/about`, `/contact`, `/privacy` |
+| Home | `/` | Introduces Canal Corner, highlights a featured pitch and explains test-only booking rules. | `/pitches`, `/opening-hours`, `/pitches/<slug>`, `/about`, `/contact`, `/privacy` |
 | Football pitches | `/pitches` | Lists all available pitches (`Corner Park`, `Riverside Pitch`, `Canal Arena`) with day, hours and summary. | `/pitches/<slug>` |
 | Pitch detail and booking | `/pitches/<slug>` | Shows pitch details (`At a glance`: when, pitch format, place), linked facilities, available time slots and the booking form (including a link to `/privacy`). | `/pitches`, `/facilities/<slug>`, `/privacy`, `/pitches/<slug>/booked?ref=<signed-id>` |
 | Facility detail | `/facilities/<slug>` | Shows one facility's description and links back to every pitch offering it. | `/pitches/<slug>` |
 | About | `/about` | Explains the fictional club and the course project. | Home, `/pitches`, `/contact`, `/privacy` |
 | Contact | `/contact` | Shows how to reach the club for questions. | Home, `/pitches`, `/about`, `/privacy` |
+| Opening hours | `/opening-hours` | Gives the club's opening hours. | Home, `/pitches`, `/contact` |
 
 | Page that does not count | Address |
 | --- | --- |
@@ -63,15 +64,15 @@ once). The optional `/account` route stays disabled while `MEMBERS_AREA` is off.
 
 ## Navigation labels
 
-- **The words in our main menu:** `Home`, `Pitches`, `About`, `Contact` (footer under `MORE`: `About`, `Contact`, `Privacy`).
-- **Why users will understand these words:** Players looking for a match call them "pitches", not "clinics" or "venues". Keeping only four top-level items avoids wrapping or clutter on phones while keeping `Privacy` accessible in the footer on every page (and directly inside the booking form notice).
+- **The words in our main menu:** `Home`, `Pitches`, `Opening hours`, `About`, `Contact` (footer under `MORE`: `About`, `Contact`, `Opening hours`, `Privacy`).
+- **Why users will understand these words:** Players looking for a match call them "pitches", not "clinics" or "venues". At phone width the five links wrap onto two visible rows. `Privacy` is available in the footer and directly inside the booking form notice.
 
 ## Each user task, step by step
 
 **Task 1 (primary, transactional):** Book a football pitch for a group at an available time.
 
 1. On the home page (`/`), choose **Book a football pitch** (or **Pitches** in the main menu).
-2. On `/pitches`, select a pitch (for example **Corner Park**) by choosing **View available slots**.
+2. On `/pitches`, select a pitch (for example **Corner Park**) by choosing **Book a slot**.
 3. On `/pitches/corner-park`, scroll to **Book a time slot** and select an available slot under **Choose a time (required)** (for example **Saturday 26 December, 10:00**).
 4. Fill in **Your name (required)** and **Your e-mail address (required)** using made-up test details, optionally fill in **Number of players (optional)** and **Note (optional)**, and choose **Book this slot**.
 5. The browser opens `/pitches/corner-park/booked?ref=<signed-id>`, displaying **Booking saved** (**SAVED**) and the **Your booking** summary without listing other bookings; the record appears under **Bookings** in `/admin`.
@@ -80,5 +81,5 @@ once). The optional `/account` route stays disabled while `MEMBERS_AREA` is off.
 
 1. On the home page (`/`), choose **Pitches** in the main menu (or **Book a football pitch**).
 2. On `/pitches`, read the summary and schedule of each pitch card (`Corner Park`, `Riverside Pitch`, `Canal Arena`).
-3. Choose **View available slots** on a pitch (for example **Corner Park**).
+3. Choose **Book a slot** on a pitch (for example **Corner Park**).
 4. On `/pitches/corner-park`, read **At a glance** (**When**, **Pitch format**, **Place**), the **Facilities** links (`Floodlights`, `Changing rooms`), and the list of available times under **Choose a time (required)** without entering any personal details.

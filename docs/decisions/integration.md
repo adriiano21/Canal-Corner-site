@@ -35,7 +35,7 @@ question: can I change this, and what happens if I do?
 ## Why
 
 - **Why we chose it:** Needs no API key, account, or paid plan, and keeps a fallback link if the frame cannot load.
-- **What this evidence cannot tell us:** Actual visitor interaction rates or peak tile load behavior.
+- **What this evidence cannot tell us:** Actual user interaction rates or peak tile load behavior.
 
 ## Consequences
 
@@ -43,7 +43,7 @@ question: can I change this, and what happens if I do?
 - **Who maintains it:** Team maintaining `/contact` and `/admin`.
 - **What we give up:** Custom commercial map styling or SLA guarantees.
 - **How we could leave the service later:** Remove the `<iframe>` in `src/app/(site)/contact/page.tsx`, keep/adjust the link, and update `/privacy`.
-- **The personal data that leaves our site, and whether it needs a cookie banner:** When the map loads, the visitor's IP address reaches `openstreetmap.org` (documented on `/privacy`).
+- **The personal data that leaves our site, and whether it needs a cookie banner:** When the map loads, the user's IP address reaches `openstreetmap.org` (documented on `/privacy`).
 - **What happens to our site when the service is down:** The rest of `/contact` stays visible and the fallback link remains available.
 
 ## Facts read on

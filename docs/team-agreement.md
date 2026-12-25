@@ -42,14 +42,14 @@ first task: reserve a seat at an event.
 
 | Role | Member | Works in a pair with |
 | --- | --- | --- |
-| Releases and repository | adriiano21 |  |
-| Content model and data | jaza360 | |
-| The informational task | alejandroarredondoUGENT | |
-| The transactional task | meryfc232 | |
-| Design and accessibility | pablodiazcoppens-dot | |
-| Research and testing | adriiano21 | |
+| Releases and repository | adriiano21 | Not recorded |
+| Content model and data | jaza360 | Not recorded |
+| The informational task | alejandroarredondoUGENT | Not recorded |
+| The transactional task | meryfc232 | Not recorded |
+| Design and accessibility | pablodiazcoppens-dot | Not recorded |
+| Research and testing | adriiano21 | Not recorded |
 
-- **How we share the roles:** As the course's default for our team size
+- **How we share the roles:** We assigned the responsibilities as listed above. adriiano21 holds both Releases and repository and Research and testing. Pair assignments were not recorded.
 
 ## How we communicate
 
@@ -64,7 +64,7 @@ chat.
 
 </td></tr></table>
 
-- **Where we talk:** TThe five of us use one WhatsApp group to share updates, ask questions and flag problems with the website.
+- **Where we talk:** The five of us use one WhatsApp group to share updates, ask questions and flag problems with the website.
 - **How quickly we answer a teammate:** We reply within one working day. If someone is stuck and needs help to keep coding, we try to reply sooner.
 - **When and how long we meet:** We meet every Monday after class for 30 minutes to show what’s working on the website and agree on the next tasks.
 - **Where we write down what we agreed:** We take turns posting a short summary in the WhatsApp group after each meeting, listing each task, who will do it and when it’s due.

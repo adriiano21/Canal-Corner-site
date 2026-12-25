@@ -27,25 +27,26 @@ password, a secret or a connection string in this file.
 | Ownership | No role yet (gap: code sits on a personal GitHub account and Vercel/Neon/Blob accounts are still under student control) | `adriiano21` on GitHub; Vercel, Neon and Vercel Blob account owner to be confirmed | never |
 
 - **Who edits which content in `/admin`:** Currently the project team handles site content (pages, pitches, time slots and bookings) during the course; no club editor has been assigned yet, and exact `/admin` account permissions should be confirmed during handover.
-- **How a new editor gets an account:** An existing administrator creates the editor account inside `/admin` (visitors book pitches without creating an account, per R1).
+- **How a new editor gets an account:** An existing administrator creates the editor account inside `/admin` (users book pitches without creating an account, per R1).
 - **What needs a developer:** Code changes, new fields or pages, schema changes, database migrations, environment variables (`.env.production` and Vercel settings), switching analytics tools (`src/lib/analytics.ts`), and dependency/security updates.
 
 ## Left out, and in which order
 
 1. **Custom analytics event tracking (`booking_saved`, `filter_used`) on a free plan:** as documented in `docs/decisions/analytics.md`, Vercel's free Hobby plan does not include custom events. Without upgrading to Pro/Enterprise or switching tools, the club cannot count completed bookings or filter usage in Vercel Analytics.
-2. **Mobile loading speed verification (R5):** three mobile Lighthouse runs on the live pitch list (target median LCP of 3.0 seconds or less) have not been measured or recorded yet, so the club does not know whether mobile visitors load the page fast enough.
-3. **Concurrent double-booking test (R3) and privacy check (R4):** both remain marked as `not yet` in `docs/requirements.md`. Without running them, the team has not proven under concurrent submission that two groups cannot book the same slot, or verified in a private window that no personal details appear after booking.
-4. **Database backup and restore procedure:** no backup copy has been restored on test data. Without a tested restore process, accidental deletion or corruption could permanently lose bookings.
-5. **Account transfer and club handover:** the repository lives under `adriiano21` and Vercel/Neon/Blob account ownership is unconfirmed. Without transferring these accounts to the club, the site cannot be maintained once the team leaves.
+2. **Secondary pitch-finding task (R2):** the task has not been checked end to end with a user, keyboard only, or at phone width. The club does not yet know whether users can compare formats and availability without help.
+3. **Mobile loading speed verification (R5):** three mobile Lighthouse runs on the live pitch list (target median LCP of 3.0 seconds or less) have not been measured or recorded yet, so the club does not know whether mobile users load the page fast enough.
+4. **Concurrent double-booking test (R3) and privacy check (R4):** both remain marked as `not yet` in `docs/requirements.md`. Without running them, the team has not proven under concurrent submission that two groups cannot book the same slot, or verified in a private window that no personal details appear after booking.
+5. **Database backup and restore procedure:** no backup copy has been restored on test data. Without a tested restore process, accidental deletion or corruption could permanently lose bookings.
+6. **Account transfer and club handover:** the repository lives under `adriiano21` and Vercel/Neon/Blob account ownership is unconfirmed. Without transferring these accounts to the club, the site cannot be maintained once the team leaves.
 
 - **What does not work yet, or could break:**
-  - `docs/requirements.md` still marks R1–R5 as `not yet` and contains duplicated text in rows R3–R5; PR #15 also references "requirement R3" for the Opening hours link, which does not match R3 (double-booking prevention) in `docs/requirements.md`.
-  - `docs/test-report.md` still lists Findings 3 and 4 as `Not fixed yet`, even though the `Pitch` label on `/booked`, green logo and slot statuses were checked as resolved on the live site.
+  - `docs/requirements.md` records R1 as passed; R2–R5 remain `not yet` because their checks have not all been completed. PR #15 also references "requirement R3" for the Opening hours link, which does not match R3 (double-booking prevention) in `docs/requirements.md`.
+  - `docs/test-report.md` records Findings 3 and 4 as fixed. Finding 2 (the stale-tab error message) remains unfixed, and the secondary task was not run keyboard-only or at phone width.
   - Vercel Web Analytics custom events (`booking_saved`, `filter_used`) will not record if the Vercel project uses the Hobby plan, and the Vercel Analytics dashboard itself has not been checked directly. On Hobby, collection keeps only 1 month of history and pauses after a 3-day grace period if monthly events exceed 50,000.
   - No restore test, double-booking concurrency test or Lighthouse mobile test has been run.
 - **What to do about it:**
   - Confirm with `adriiano21` which account owns Vercel, Neon and Vercel Blob, check the Vercel plan (`Hobby` vs. `Pro`), inspect the Analytics dashboard, and update the owner table above before final handover.
-  - Run the missing live checks (R3 double-booking in two windows, R4 private-window privacy check, and 3 mobile Lighthouse runs for R5), then clean up `docs/requirements.md` and update Findings 3 and 4 in `docs/test-report.md`.
+  - Run the missing live checks (R2 pitch finding, R3 double-booking in two windows, R4 private-window privacy check, and 3 mobile Lighthouse runs for R5), then update the documents with the results.
   - Set up a scheduled Neon backup and run one test restore before handing the site to real organisers.
 
 ## How you will know it works

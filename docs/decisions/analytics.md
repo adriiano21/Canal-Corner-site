@@ -6,7 +6,7 @@ analytics are off until `NEXT_PUBLIC_ANALYTICS` names a tool; see `src/lib/analy
 
 ## The question
 
-- **The question:** Do we measure how visitors use Canal Corner, and with which tool?
+- **The question:** Do we measure how users use Canal Corner, and with which tool?
 - **The need or requirement behind it:** We want to track key steps linked to booking a pitch and browsing pitch formats and availability (requirements R1 and R2 in `docs/requirements.md`).
 
 ## Options considered
@@ -21,7 +21,7 @@ analytics are off until `NEXT_PUBLIC_ANALYTICS` names a tool; see `src/lib/analy
 - **We chose:** Vercel Web Analytics (`@vercel/analytics`), switched on in production via `NEXT_PUBLIC_ANALYTICS=vercel`.
 - **What we installed, and where its settings are:** `@vercel/analytics` was already integrated in the starter (`src/app/(site)/layout.tsx` renders `<Analytics />` only when `NEXT_PUBLIC_ANALYTICS === 'vercel'`, and `src/lib/analytics.ts` defines `filter_used` and `booking_saved`, forwarding events via `vercelTrack`, with `booking_saved` triggered on `src/app/(site)/pitches/[slug]/booked/page.tsx`). In PR #17 we added `.env.production` with `NEXT_PUBLIC_ANALYTICS=vercel`.
 - **How we checked that it does what we expected:** On 24 December 2026, we opened `https://canal-corner-site.vercel.app/pitches/canal-arena` with DevTools Network open and reloaded the page; both `script.js` (`script`) and `view` (`fetch`, initiated by `script.js:1`) returned status `200`. We have not yet verified the Vercel Analytics dashboard directly or confirmed whether custom events appear there.
-- **Who took part in the decision:** `pablodiazcoppens-dot` (enabled Vercel Web Analytics in production via PR #17).
+- **Who took part in the decision:** The decision participants were not recorded. `pablodiazcoppens-dot` enabled Vercel Web Analytics in production via PR #17.
 
 ## Why
 

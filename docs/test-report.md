@@ -18,7 +18,7 @@ the site can go live, and later by whoever improves it.
 
 | # | Behaviour (what you saw) | Interpretation (what you think it means) | Uncertainty (what you are not sure of) |
 | --- | --- | --- | --- |
-| 1 | On `/pitches/corner-park`, the booking form asks for a required name and e-mail address and shows a made-up-data notice, but has no link inside the form to `/privacy`. The tester had to scroll down to the footer to check how details are handled. | Visitors who want to verify privacy rules before pressing **Book this slot** (requirement R4) cannot reach the privacy page directly from the form. | Whether outside users look for a privacy link inside the form or expect it in the footer; only one self-test was run. |
+| 1 | On `/pitches/corner-park`, the booking form asks for a required name and e-mail address and shows a made-up-data notice, but has no link inside the form to `/privacy`. The tester had to scroll down to the footer to check how details are handled. | Users who want to verify privacy rules before pressing **Book this slot** (requirement R4) cannot reach the privacy page directly from the form. | Whether users look for a privacy link inside the form or expect it in the footer; only one self-test was run. |
 | 2 | Pressing **Book this slot** on a browser tab left open while a new version of the site was deployed showed `NOT CONFIRMED: We could not reach the server... Check your internet connection and press "Book this slot" again`, while DevTools logged `UnrecognizedActionError: Server Action ... was not found on the server` (HTTP 404). After a hard reload (`Ctrl+Shift+R`), the exact same booking saved cleanly (`id: 2`, `2026-12-19`). | When a deployment changes Server Action IDs while a tab is open, the notice blames the user's internet connection instead of advising them to reload the page. | How often real users keep a booking tab open across a deployment. |
 | 3 | On the confirmation page (`/pitches/corner-park/booked?ref=<signed-id>`), the **Your booking** card displays the label **Clinic** next to `Corner Park` instead of **Pitch**. | Template wording left over on the confirmation page conflicts with **Pitch** / **Pitches** used across the rest of the site and can momentarily confuse organisers. | Whether users notice the label mismatch or ignore it once they see **Booking saved** and `Corner Park`. |
 | 4 | The header logo displays a bicycle icon, the hero and pitch pages still show workshop/tool images (`clinic-tools`), and the slot card displays `2 places left` for a single football pitch. | Placeholder imagery and `places left` wording do not match booking one entire football pitch for a group. | Whether organisers assume `2 places left` means two teams or two individual spots; only one person tested it. |
@@ -26,7 +26,7 @@ the site can go live, and later by whoever improves it.
 ## What we changed, and the retest
 
 - **Finding:** 1
-- **Fixed or not fixed:** Fixed, because requirement R4 requires visitors to reach privacy information directly from the booking form before submitting.
+- **Fixed or not fixed:** Fixed, because requirement R4 requires users to reach privacy information directly from the booking form before submitting.
 - **What we changed:** Added a direct link to `/privacy` inside the **GOOD TO KNOW** notice box above **Book this slot** in `src/components/site/BookingForm.tsx` while keeping the existing made-up-data warning text intact.
 - **Pull request:** #13
 - **Retest:** After merging PR #13 to `main` and hard-reloading `/pitches/corner-park`, the link `Privacy: see why we ask for a name and e-mail address.` appears directly above **Book this slot** and opens `/privacy`.
@@ -37,14 +37,16 @@ the site can go live, and later by whoever improves it.
 - **Pull request:** None yet.
 
 - **Finding:** 3
-- **Fixed or not fixed:** Not fixed yet. Updating the `Clinic` label on `/pitches/<slug>/booked` to `Pitch` is planned for the final round before H3.
-- **What we changed:** No code change in this round.
-- **Pull request:** None yet.
+- **Fixed or not fixed:** Fixed.
+- **What we changed:** The confirmation page now calls the booking a `Pitch`, matching the rest of the site.
+- **Pull request:** #20
+- **Retest:** On the live site, a booking for Canal Arena reached `/booked` and showed `Pitch`, the selected pitch, date and start time.
 
 - **Finding:** 4
-- **Fixed or not fixed:** Not fixed yet. Replacing the uploaded tool images in `/admin`, swapping the header bicycle icon, and adjusting slot capacity/wording to match single-group bookings are planned before the final hand-in.
-- **What we changed:** No code change in this round.
-- **Pull request:** None yet.
+- **Fixed or not fixed:** Fixed.
+- **What we changed:** The site now uses its football-pitch identity and photos, and slot cards say `Available` or `Booked` instead of `2 places left`.
+- **Pull request:** #14, #16, #18 and #20
+- **Retest:** On the live site, the header shows the Canal Corner mark, pitch pages use football photos, and the time-slot cards show `Available` or `Booked`.
 
 ## The release check
 
@@ -53,15 +55,17 @@ the site can go live, and later by whoever improves it.
 - **Network:** Home Wi-Fi.
 - **Repeat primary task with another person (after hand-in 2):** A friend completed the booking from a smartphone and reported via message that it worked without issues; the test booking was deleted in `/admin` afterwards. Session was not observed live, and the friend's phone model, browser, and network were not recorded.
 - **What we found with the keyboard only, and at phone width:**
-  - **Keyboard-only (primary task — Canal Arena booking):** Completed using `Tab`/`Enter` with visible focus outline on **Book this slot**, reaching `/booked` where the label now reads **Pitch** (`Canal Arena`, `Saturday 4 December, 18:30`) instead of `Clinic`. The test booking (`test@example.com`, `4 Dec 2027, 18:30`) was deleted in `/admin` afterwards and the slot became available again. Second task: not run (not defined in this report).
-  - **Phone width (`390 px`, primary task):** Checked across `/`, `/pitches`, `/pitches/canal-arena`, and `/contact` in Edge DevTools responsive mode with no horizontal overflow or Console errors reported. Layout note: the navigation bar wraps onto two rows on narrow width (screenshot taken at `400 px` before resizing to `390 px`). Second task: not run (not defined in this report).
-- **What we did not test in this release check:** A second task (`both tasks` in Step 6, not defined in this report), live observation of the friend's phone test, the friend's device/browser/network, screen reader, and slow/throttled network.
+  - **Keyboard-only (primary task — Canal Arena booking):** Completed using `Tab` and `Enter`; focus stayed visible through the booking form and privacy link. The booking reached `/booked` and showed **Pitch** (`Canal Arena`, `Saturday 4 December, 18:30`) instead of **Clinic**. The test booking (`test@example.com`, 4 Dec 2027, 18:30) was deleted in `/admin` afterwards and the slot became available again.
+  - **Keyboard-only (secondary task — find a suitable pitch and check availability):** Not run.
+  - **Phone width (`390 px`, primary task):** Checked in Edge DevTools responsive mode across `/`, `/pitches`, `/pitches/canal-arena`, and `/contact`, with no horizontal overflow or Console errors reported. The navigation wraps onto two rows. The initial screenshot showed `400 px`; the width was then changed to `390 px`.
+  - **Phone width (`390 px`, secondary task):** Not run.
+- **What we did not test in this release check:** The secondary task with keyboard or at `390 px`; live observation of the friend's phone test; the friend's phone model, browser and network; a screen reader; and a slow or throttled network.
 - **Our decision:** Ready for release with known open items (Finding 2 stale-tab error wording remains unfixed; the second task and friend's device/network details were not verified).
 
 ## Not tested yet
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| An outside student who has never seen the site before | Hidden confusion in labels (`places left`, `Clinic` on the confirmation page, `Number of players` for one team vs both teams) may only appear with a first-time user. |
-| Screen reader and keyboard-only booking flow on a phone | A user relying on a screen reader or keyboard may miss error messages or struggle to see the focus ring on **Book this slot**. |
+| A live observation of an outside user doing the booking | The friend reported success by message, but nobody observed where they hesitated or what they expected. |
+| Screen reader and keyboard-only booking flow on a physical phone | A user relying on a screen reader or using a keyboard on a phone may miss error messages or struggle to see the focus ring. |
 | Vercel preview deployment for PR #13 | The PR preview failed because Neon's free plan hit its database branch limit (`neon-aero-plank: Branch limit reached`). All 6 GitHub CI checks passed and Production deploys on `main` use the existing branch, but unused Neon branches should be deleted before future PR previews. |
