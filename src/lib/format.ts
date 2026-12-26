@@ -13,7 +13,7 @@ export function formatPrice(euros: number): string {
 // A space that never breaks a line (a non-breaking space), for words that belong together.
 const KEEP_TOGETHER = '\u00a0'
 
-type When = { day: string; startTime: string; endTime?: string | null; latestEnd?: string | null }
+type When = { day: string | string[]; startTime: string; endTime?: string | null; latestEnd?: string | null }
 
 /**
  * When something happens, from its record: "Tuesday 18:30–20:00"; "Saturday from 13:00, ends by 15:00"
