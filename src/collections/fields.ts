@@ -30,6 +30,7 @@ export const slug: Field = {
 export const day: Field = {
   name: 'day',
   type: 'select',
+  hasMany: true,
   required: true,
   options: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
 }

@@ -9,6 +9,7 @@ import * as migration_20261204_165252_pitch_format from './20261204_165252_pitch
 import * as migration_20261204_172049_facilities from './20261204_172049_facilities';
 import * as migration_20261204_175415_pitch_facilities from './20261204_175415_pitch_facilities';
 import * as migration_20261204_191616_group_size from './20261204_191616_group_size';
+import * as migration_20261226_200817 from './20261226_200817';
 
 export const migrations = [
   {
@@ -64,6 +65,11 @@ export const migrations = [
   {
     up: migration_20261204_191616_group_size.up,
     down: migration_20261204_191616_group_size.down,
-    name: '20261204_191616_group_size'
+    name: '20261204_191616_group_size',
+  },
+  {
+    up: migration_20261226_200817.up,
+    down: migration_20261226_200817.down,
+    name: '20261226_200817'
   },
 ];

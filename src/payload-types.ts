@@ -256,7 +256,7 @@ export interface Clinic {
    * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
    */
   slug: string;
-  day: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
+  day: ('Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday')[];
   /**
    * Use the 24-hour clock, for example 18:30.
    */
