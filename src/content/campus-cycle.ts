@@ -108,5 +108,32 @@ export const PITCH_ADDRESSES: PitchAddress[] = [
     mapUrl: 'https://www.openstreetmap.org/?mlat=51.0549&mlon=3.7209#map=15/51.0549/3.7209',
     mapEmbedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=3.7030%2C51.0460%2C3.7380%2C51.0640&layer=mapnik&marker=51.0549%2C3.7209',
   },
+  {
+    id: 'dockside-turf',
+    name: 'Dockside Turf',
+    format: '5-a-side',
+    address: 'Dok-Noord, Ghent',
+    notes: 'A five-a-side pitch near the docks in Ghent with floodlights.',
+    mapUrl: 'https://www.openstreetmap.org/?mlat=51.0668&mlon=3.7335#map=15/51.0668/3.7335',
+    mapEmbedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=3.7160%2C51.0580%2C3.7510%2C51.0760&layer=mapnik&marker=51.0668%2C3.7335',
+  },
+  {
+    id: 'citadel-field',
+    name: 'Citadel Field',
+    format: '7-a-side',
+    address: 'Citadelpark, Ghent',
+    notes: 'A seven-a-side pitch in Citadelpark, Ghent, with changing rooms.',
+    mapUrl: 'https://www.openstreetmap.org/?mlat=51.0384&mlon=3.7222#map=15/51.0384/3.7222',
+    mapEmbedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=3.7047%2C51.0294%2C3.7397%2C51.0474&layer=mapnik&marker=51.0384%2C3.7222',
+  },
+  {
+    id: 'port-stadium-pitch',
+    name: 'Port Stadium Pitch',
+    format: '11-a-side',
+    address: 'Ghelamco Arena / Ottergemsesteenweg Zuid, Ghent',
+    notes: 'A full-size eleven-a-side pitch in Ghent with floodlights and changing rooms.',
+    mapUrl: 'https://www.openstreetmap.org/?mlat=51.0161&mlon=3.7341#map=15/51.0161/3.7341',
+    mapEmbedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=3.7166%2C51.0071%2C3.7516%2C51.0251&layer=mapnik&marker=51.0161%2C3.7341',
+  },
 ]
 
