@@ -67,3 +67,46 @@ export const PITCH_IMAGES: Record<string, string> = {
   '11-a-side': 'cc-pitch-11',
 }
 export const DEFAULT_PITCH_IMAGE = 'cc-pitch-7'
+
+export type PitchAddress = {
+  id: string
+  name: string
+  format: string
+  address: string
+  notes?: string
+  /** Enlace de OpenStreetMap (Share -> Link) */
+  mapUrl?: string
+  /** URL del iframe de OpenStreetMap (Share -> HTML, solo el valor de src="...") */
+  mapEmbedUrl?: string
+}
+
+export const PITCH_ADDRESSES: PitchAddress[] = [
+  {
+    id: 'canal-arena',
+    name: 'Canal Arena',
+    format: '7-a-side',
+    address: 'Cornerkaai 11, Ghent',
+    notes: 'A seven-a-side pitch in Ghent with floodlights and changing rooms.',
+    mapUrl: 'https://www.openstreetmap.org/?mlat=51.0543&mlon=3.7174#map=15/51.0543/3.7174',
+    mapEmbedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=3.7000%2C51.0450%2C3.7350%2C51.0650&layer=mapnik&marker=51.0543%2C3.7174',
+  },
+  {
+     id: 'corner-park',
+    name: 'Corner Park',
+    format: '11-a-side',
+    address: 'Watersportbaan, Ghent',
+    notes: 'A full-size eleven-a-side pitch by the canal in Ghent, with floodlights and changing rooms.',
+    mapUrl: 'https://www.openstreetmap.org/?mlat=51.0496&mlon=3.6928#map=15/51.0496/3.6928',
+    mapEmbedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=3.6750%2C51.0400%2C3.7100%2C51.0600&layer=mapnik&marker=51.0496%2C3.6928',
+  },
+  {
+    id: 'riverside-pitch',
+    name: 'Riverside Pitch',
+    format: '5-a-side',
+    address: 'Graslei, Ghent',
+    notes: 'A five-a-side pitch in Ghent with floodlights.',
+    mapUrl: 'https://www.openstreetmap.org/?mlat=51.0549&mlon=3.7209#map=15/51.0549/3.7209',
+    mapEmbedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=3.7030%2C51.0460%2C3.7380%2C51.0640&layer=mapnik&marker=51.0549%2C3.7209',
+  },
+]
+

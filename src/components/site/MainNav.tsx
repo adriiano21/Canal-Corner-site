@@ -19,7 +19,7 @@ const LINKS = [
   { href: '/', label: 'Home' },
   { href: '/pitches', label: 'Pitches' },
     { href: '/opening-hours', label: 'Opening hours' },
-
+{ href: '/pitch-addresses', label: 'Pitch addresses' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]
